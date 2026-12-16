@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { CalculatorPage } from "@/components/calculator-page";
+import { ChronologicalAgeCalculator } from "@/components/chronological-age-calculator";
+import { chronologicalPageContent } from "@/lib/tool-page-content";
+
+export const metadata: Metadata = {
+  title: "Chronological Age Calculator",
+  description:
+    "Calculate chronological age in years, months, and days, with total days, weeks, next birthday, and birth weekday.",
+};
+
+export default function ChronologicalAgeCalculatorPage() {
+  return (
+    <CalculatorPage
+      calculator={<ChronologicalAgeCalculator />}
+      keyword="chronological age calculator"
+      relatedCalculators={[
+        { label: "Age Difference Calculator", href: "/age-difference-calculator" },
+        { label: "Baby Age Calculator", href: "/baby-age-calculator" },
+        { label: "School Age Calculator", href: "/school-age-calculator" },
+      ]}
+      sections={chronologicalPageContent}
+      subtitle="Use this chronological age calculator to find calendar age, total days and weeks lived, your next birthday, and the weekday you were born."
+      title="Chronological Age Calculator"
+    />
+  );
+}
