@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { InformationPage } from "@/components/information-page";
 import { informationPages } from "@/lib/information-pages";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: informationPages.terms.description,
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Terms of Use | AgeCalc Online Age Calculator",
+  description: "Read the terms for using AgeCalc calculators and guides, including accurate-date responsibilities, estimate limits and permitted use.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return <InformationPage content={informationPages.terms} path="/terms" />;

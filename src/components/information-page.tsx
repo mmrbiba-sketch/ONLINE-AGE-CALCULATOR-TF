@@ -26,6 +26,24 @@ export function InformationPage({ content, path }: InformationPageProps) {
       },
     ],
   };
+  const pageStructuredData =
+    path === "/about"
+      ? [
+          breadcrumbStructuredData,
+          {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Tahir Faheem",
+            url: "https://onlineagecalculator.online/about#tahir-faheem",
+            jobTitle: "Owner and creator",
+            worksFor: {
+              "@type": "Organization",
+              name: "AgeCalc",
+              url: "https://onlineagecalculator.online/",
+            },
+          },
+        ]
+      : [breadcrumbStructuredData];
 
   return (
     <main>
@@ -55,12 +73,18 @@ export function InformationPage({ content, path }: InformationPageProps) {
 
       <div className="content-section tinted-section site-page-content">
         <article className="site-page-article">
+          {["/privacy-policy", "/terms", "/disclaimer"].includes(path) && (
+            <p className="information-last-updated">
+              <strong>Last updated:</strong> 17 December 2026
+            </p>
+          )}
           {content.sections.map((section, index) => {
             const headingId = `information-section-${index}`;
             return (
               <section
                 aria-labelledby={headingId}
                 key={section.heading}
+                id={section.heading === "Tahir Faheem" ? "tahir-faheem" : undefined}
               >
                 <h2 id={headingId}>{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => (
@@ -100,7 +124,7 @@ export function InformationPage({ content, path }: InformationPageProps) {
       </div>
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbStructuredData),
+          __html: JSON.stringify(pageStructuredData),
         }}
         type="application/ld+json"
       />

@@ -232,36 +232,6 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
-    slug: "age-calculation-for-february-29-birthdays",
-    title: "Age Calculation for February 29 Birthdays",
-    keyword: "February 29 birthday age",
-    excerpt:
-      "A practical guide to entering leap-day dates and understanding their non-leap-year anniversary.",
-    icon: "🎈",
-    theme: "mint",
-    author: "Tahir Faheem",
-    sections: [
-      {
-        heading: "Enter the date that actually occurred",
-        paragraphs: [
-          "If a birth record says February 29, enter February 29 in a leap year. Do not change the original date just because the current year is not a leap year. The calculator compares the birth date with the selected age-on date and applies an anniversary convention only when it needs to represent a non-leap-year birthday.",
-          "AgeCalc treats February 28 as the anniversary in non-leap years. Under that convention, a person born February 29, 2000 reaches 26 years on February 28, 2026. A different organization may use March 1 for a specific purpose, so check the rules that apply before relying on any age for eligibility.",
-        ],
-      },
-      {
-        heading: "Avoid common leap-day mistakes",
-        paragraphs: [
-          "One common mistake is to treat every year as exactly 365 days. Another is to use elapsed days divided by 365.25 for a years-months-days answer. Those calculations may produce a rough decimal age, but they do not reproduce the stated calendar convention or the actual month-and-day breakdown.",
-          "Review the date displayed in the result and distinguish the anniversary rule from the original birth date. The chronological age calculator states its February 28 convention and reports total days separately. For school eligibility, use the school-age calculator’s editable cutoff date and verify the policy published by the relevant school or jurisdiction.",
-        ],
-      },
-    ],
-    relatedCalculators: [
-      { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },
-      { label: "School Age Calculator", href: "/school-age-calculator" },
-    ],
-  },
-  {
     slug: "chronological-age-explained",
     title: "Chronological Age Explained",
     keyword: "chronological age meaning",
@@ -373,36 +343,6 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Since June 28, 2023, South Korea’s legal and official age is international age for ordinary official purposes. Traditional counting age remains a cultural convention and should not be presented as the legal age. A reader should follow the current instructions of an official form or institution.",
           "The Korean age calculator displays both systems with clear labels. International age uses the shared calendar-age engine, while traditional counting age follows the year-based rule. For a conventional years-months-days result without the comparison, use the chronological age calculator.",
-        ],
-      },
-    ],
-    relatedCalculators: [
-      { label: "Korean Age Calculator", href: "/korean-age-calculator" },
-      { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },
-    ],
-  },
-  {
-    slug: "korean-age-vs-international-age",
-    title: "Korean Age vs. International Age",
-    keyword: "Korean age vs international age",
-    excerpt:
-      "Compare the traditional year-counting method with the international birthday-based method.",
-    icon: "🌏",
-    theme: "mint",
-    author: "Tahir Faheem",
-    sections: [
-      {
-        heading: "Why the two numbers can differ",
-        paragraphs: [
-          "International age increases on a person’s birthday after a full year has elapsed. Traditional Korean counting age begins at one and increases for everyone at the start of each calendar year. Because the systems use different starting points and change dates, the numbers can differ by one or two years depending on when the birthday falls.",
-          "To compare them accurately, record the birth date and the age-on date, then label each result. Do not subtract the two numbers as if they were calculated by the same rule. The international value is a completed-years measure; the traditional value follows the year-based cultural convention.",
-        ],
-      },
-      {
-        heading: "Legal and cultural labels matter",
-        paragraphs: [
-          "South Korea adopted international age for legal and official use beginning June 28, 2023. Traditional counting age can still appear in cultural conversations, but it is not the legal or official age for those purposes. A form’s own instructions should always be followed.",
-          "The Korean age calculator places both systems side by side and labels the traditional result cultural only. If you need a normal calendar age with years, months, and days, the chronological age calculator uses the international calendar method.",
         ],
       },
     ],

@@ -65,7 +65,7 @@ export const koreanPageContent = [
       "Accuracy begins with valid inputs. The calculator checks that every date exists and that the age-on date is not later than the local current date. A birth date in the future is not accepted. If a date is incomplete or invalid, the result is cleared and a readable correction message appears instead of leaving an old number visible.",
       "International age is calculated using actual calendar months, leap years, and day counts. The engine's clamped-month approach handles dates near the end of a month consistently. For a February 29 birthday in a non-leap year, the configured birthday convention is February 28. The method does not treat all years as a fixed number of days or derive headline age from milliseconds.",
       "Traditional counting age uses the explicitly stated formula: age-on year minus birth year plus one. This is a simple arithmetic convention, not a calendar duration. The calculator does not attempt to infer individual cultural preferences or substitute this result for international age in official situations.",
-      "Automated tests cover the requested 1990-06-15 to 2026-12-15 comparison, including international age of 36 and traditional counting age of 37. Other tests exercise date validation and the shared calendar engine. A passing test confirms the calculation logic for its case, but users should still verify that the entered dates match the source information.",
+      "The 1990-06-15 to 2026-12-15 example gives international age of 36 and traditional counting age of 37. Date validation and the shared calendar engine also handle incomplete, invalid, and future dates. Users should still verify that the entered dates match the source information.",
     ],
   },
   {
@@ -153,7 +153,7 @@ export const lunarPageContent = [
     title: "Simple Formula",
     paragraphs: [
       "First find the exact number of days between the two Gregorian dates. Then divide that total by 354.36708 to estimate average lunar years. Separately, divide the same day total by 29.53059 to estimate approximate moon cycles. The calculator also reports standard calendar age so users can see the exact birthday-based result beside both averages.",
-      "For the required example, the dates June 15, 1990 and December 15, 2026 are 13,332 days apart. Dividing by 354.36708 yields about 37.62 average lunar years. Dividing by 29.53059 gives about 451.4 average moon cycles. The moon-cycle number remains separate and should not be confused with the lunar-years result.",
+      "For the worked example, the dates June 15, 1990 and December 15, 2026 are 13,332 days apart. Dividing by 354.36708 yields about 37.62 average lunar years. Dividing by 29.53059 gives about 451.4 average moon cycles. The moon-cycle number remains separate and should not be confused with the lunar-years result.",
       "The simple formula does not ask which lunar calendar a user follows or attempt to determine a month, day, leap month, or religious observance. Those require calendar-specific rules. The two averages provide estimates from elapsed days only, and the calendar result remains the exact Gregorian age calculation for the selected dates.",
     ],
   },
@@ -173,7 +173,7 @@ export const lunarPageContent = [
     paragraphs: [
       "The exact calendar age and total days are calculated from validated Gregorian calendar dates. Leap years and month lengths are handled by calendar rules. The app does not use a time-of-day, daylight-saving adjustment, timezone conversion, or a millisecond duration for its headline result. That keeps the output stable for the date values entered.",
       "The lunar-years figure is only as specific as its defined average: 354.36708 days. The approximate moon figure uses 29.53059 days. Both values are rounded to two decimal places in the display, so a last-digit difference may result if someone performs a separate calculation with a different rounding method. The total calendar-day value remains available for checking.",
-      "Automated tests cover the required 13,332-day case and verify that the lunar-years result is about 37.62. Tests also cover invalid and future-date handling in the shared date logic. Tests verify the formulas, not the interpretation of a religious, cultural, or astronomical calendar; this page deliberately makes no calendar-conversion claim.",
+      "For the 13,332-day example, the lunar-years result is about 37.62. Invalid and future-date handling follows the shared date rules. This verifies the displayed formula, not the interpretation of a religious, cultural, or astronomical calendar, and this page makes no calendar-conversion claim.",
       "A real-world lunar calendar may use observation, an established tabular rule, leap months, local conventions, or a named epoch. None of those inputs are represented in this average-based calculator. For an exact date conversion, consult a calendar explicitly designed for the relevant lunar tradition and location.",
     ],
   },

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
 import { SchoolAgeCalculator } from "@/components/school-age-calculator";
 import { schoolPageContent } from "@/lib/tool-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "School Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "School Age Calculator – Check School Starting Age | AgeCalc",
   description:
-    "Find exact age on an editable school cutoff date and check a user-selected minimum age without making grade-placement claims.",
-};
+    "Check a child's age on an editable school cutoff date and compare it with a chosen minimum age for clear, non-binding planning.",
+  path: "/school-age-calculator",
+});
 
 export default function SchoolAgeCalculatorPage() {
   return (

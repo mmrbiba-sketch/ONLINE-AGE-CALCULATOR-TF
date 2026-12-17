@@ -50,13 +50,6 @@ export const blogFaqs: Record<string, FAQItem[]> = {
         "AgeCalc uses February 28 as the anniversary in non-leap years; an organization may specify another convention for its own purposes.",
     },
   ],
-  "/blog/age-calculation-for-february-29-birthdays": [
-    {
-      question: "Should I change a February 29 birth date in an ordinary year?",
-      answer:
-        "Keep the original February 29 date and apply the calculator’s clearly stated anniversary convention only when needed.",
-    },
-  ],
   "/blog/chronological-age-explained": [
     {
       question: "Is chronological age the same as biological age?",
@@ -83,13 +76,6 @@ export const blogFaqs: Record<string, FAQItem[]> = {
       question: "Which age system is official in South Korea?",
       answer:
         "Since June 28, 2023, international age is the legal and official age for ordinary official purposes; traditional counting age is cultural.",
-    },
-  ],
-  "/blog/korean-age-vs-international-age": [
-    {
-      question: "Why can traditional Korean age be higher?",
-      answer:
-        "The traditional convention starts at one at birth and adds a year each January 1, unlike international age, which increases on birthdays.",
     },
   ],
   "/blog/how-to-calculate-dog-age": [

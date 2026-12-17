@@ -167,6 +167,12 @@ function ResultCards({
       );
     }
 
+    const totalWeeks = Math.floor(result.totalDays / 7);
+    const remainingWeekDays = result.totalDays % 7;
+    const weeksLabel =
+      remainingWeekDays === 0
+        ? `${totalWeeks.toLocaleString()} weeks`
+        : `${totalWeeks.toLocaleString()} weeks and ${remainingWeekDays} ${remainingWeekDays === 1 ? "day" : "days"}`;
     const resultLine = `You are ${formatAgePart(result.years, "year")}, ${formatAgePart(
       result.months,
       "month",
@@ -182,11 +188,17 @@ function ResultCards({
           className="age-result-option"
         >
           <h4 id="combined-age-result-title">
-            OPTION 1 — Combined Result Cards
+            Combined Result
           </h4>
           <AgeBreakdownCards result={result} />
           <p className="age-result-line">
             <strong>Result:</strong> {resultLine}
+          </p>
+          <p className="total-days">
+            {result.totalDays.toLocaleString()} total days
+          </p>
+          <p className="total-weeks">
+            {weeksLabel}
           </p>
         </section>
         <section
@@ -194,7 +206,7 @@ function ResultCards({
           className="age-result-option"
         >
           <h4 id="separate-age-result-title">
-            OPTION 2 — Separate Result View
+            Separate Result View
           </h4>
           <dl className="separate-age-results">
             <div>
@@ -252,6 +264,28 @@ function CalculatorDevice({
   result: AgeBreakdown | null;
 }) {
   const parsedBirthDate = dateFromInputValues(birthDate);
+  const resultSentence =
+    result
+      ? `Born ${formatCalendarDate(parsedBirthDate)}; age: ${formatAgePart(result.years, "year")}, ${formatAgePart(result.months, "month")}, and ${formatAgePart(result.days, "day")}; ${result.totalDays.toLocaleString()} total days; ${Math.floor(result.totalDays / 7).toLocaleString()} weeks and ${result.totalDays % 7} ${result.totalDays % 7 === 1 ? "day" : "days"}.`
+      : "";
+
+  async function copyResult() {
+    if (!resultSentence) return;
+    await navigator.clipboard.writeText(resultSentence);
+  }
+
+  async function shareResult() {
+    if (!resultSentence) return;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My age result", text: resultSentence });
+        return;
+      } catch {
+        return;
+      }
+    }
+    await navigator.clipboard.writeText(resultSentence);
+  }
 
   return (
     <CalculatorFrame
@@ -283,7 +317,7 @@ function CalculatorDevice({
         value={birthDate}
       />
 
-      {error && (
+      {error && !isResultView && (
         <p className="date-error" role="alert">
           {error}
         </p>
@@ -295,7 +329,6 @@ function CalculatorDevice({
 
       <button
         className="calculate-button"
-        onPointerDown={onCalculate}
         onClick={onCalculate}
         type={onCalculate ? "button" : "submit"}
       >
@@ -304,20 +337,28 @@ function CalculatorDevice({
       </button>
       <ResultCards error={error} isResultView={isResultView} result={result} />
       {isResultView ? (
-        <div aria-label="Calculation details" className="age-result-details">
-          <div>
-            <span>Date of Birth</span>
-            <strong>{formatCalendarDate(parsedBirthDate)}</strong>
+        <>
+          <div aria-label="Calculation details" className="age-result-details">
+            <div>
+              <span>Date of Birth</span>
+              <strong>{formatCalendarDate(parsedBirthDate)}</strong>
+            </div>
+            <div>
+              <span>Today&apos;s Date</span>
+              <strong>{formatCalendarDate(getLocalToday())}</strong>
+            </div>
+            <div>
+              <span>Exact Age</span>
+              <strong>{result ? "Calculated Instantly" : "Awaiting a valid date"}</strong>
+            </div>
           </div>
-          <div>
-            <span>Today&apos;s Date</span>
-            <strong>{formatCalendarDate(getLocalToday())}</strong>
-          </div>
-          <div>
-            <span>Exact Age</span>
-            <strong>{result ? "Calculated Instantly" : "Awaiting a valid date"}</strong>
-          </div>
-        </div>
+          {result && (
+            <div className="age-result-actions" aria-label="Result actions">
+              <button type="button" onClick={copyResult}>Copy result</button>
+              <button type="button" onClick={shareResult}>Share result</button>
+            </div>
+          )}
+        </>
       ) : (
         <p className="device-note">
           <span aria-hidden="true">◈</span> Your result updates instantly when you edit a date.

@@ -48,6 +48,30 @@ export function CalculatorPage({
       item: item.item,
     })),
   };
+  const softwareStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: title,
+    url: `https://onlineagecalculator.online/${keyword.toLowerCase().replaceAll(" ", "-")}`,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires a modern web browser",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    author: {
+      "@type": "Person",
+      name: "Tahir Faheem",
+      url: "https://onlineagecalculator.online/about#tahir-faheem",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AgeCalc",
+      url: "https://onlineagecalculator.online/",
+    },
+  };
 
   return (
     <main>
@@ -72,7 +96,10 @@ export function CalculatorPage({
           </nav>
           <div className="hero-copy tool-page-hero-copy">
             <p className="eyebrow">
-              <span aria-hidden="true">✦</span> A clear, calendar-based result
+              <span aria-hidden="true">✦</span>{" "}
+              {keyword === "tree age calculator"
+                ? "A clear, labelled tree-age estimate"
+                : "A clear, calendar-based result"}
             </p>
             <h1 id="page-title">
               {title.replace(/ Calculator$/, "")}{" "}
@@ -105,6 +132,33 @@ export function CalculatorPage({
             {section.id === "more-calculators" && (
               <nav aria-label="Related calculators" className="related-calculators">
                 <Link href="/">Online Age Calculator</Link>
+                {keyword === "baby age calculator" && (
+                  <Link href="/blog/baby-age-in-weeks-and-months">Baby age in weeks and months guide</Link>
+                )}
+                {keyword === "school age calculator" && (
+                  <Link href="/blog/when-do-children-start-school">How to check a child’s school starting age</Link>
+                )}
+                {keyword === "lunar age calculator" && (
+                  <Link href="/blog/lunar-age-explained">Lunar age cycles and estimate guide</Link>
+                )}
+                {keyword === "pet age calculator" && (
+                  <><Link href="/blog/how-to-calculate-dog-age">How to calculate a dog’s age</Link><Link href="/blog/how-to-calculate-cat-age">How to calculate a cat’s age</Link></>
+                )}
+                {keyword === "tree age calculator" && (
+                  <Link href="/blog/how-to-estimate-tree-age">How to estimate a tree’s age</Link>
+                )}
+                {keyword === "korean age calculator" && (
+                  <Link href="/blog/korean-age-system-explained">Korean age system and legal-age guide</Link>
+                )}
+                {keyword === "tire age calculator" && (
+                  <Link href="/blog/how-to-read-tire-age-code">How to read a tire age code</Link>
+                )}
+                {keyword === "chronological age calculator" && (
+                  <Link href="/blog/chronological-age-explained">Chronological age meaning and method</Link>
+                )}
+                {keyword === "age difference calculator" && (
+                  <Link href="/blog/age-difference-between-two-people">Age difference calculation guide</Link>
+                )}
                 {relatedCalculators.map((calculatorLink) => (
                   <Link href={calculatorLink.href} key={calculatorLink.href}>
                     {calculatorLink.label}
@@ -117,7 +171,7 @@ export function CalculatorPage({
       </div>
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbStructuredData),
+          __html: JSON.stringify([breadcrumbStructuredData, softwareStructuredData]),
         }}
         type="application/ld+json"
       />

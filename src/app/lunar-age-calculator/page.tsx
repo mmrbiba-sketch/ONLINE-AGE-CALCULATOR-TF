@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
 import { LunarAgeCalculator } from "@/components/lunar-age-calculator";
 import { lunarPageContent } from "@/lib/korean-lunar-tire-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Lunar Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Lunar Age Calculator – Lunar Years & Moons | AgeCalc",
   description:
-    "Calculate exact calendar age, average-based lunar years, and approximate moons lived as separate results.",
-};
+    "Explore exact calendar age alongside clearly labelled average lunar years and moon cycles for a useful lunar age estimate.",
+  path: "/lunar-age-calculator",
+});
 
 export default function LunarAgeCalculatorPage() {
   return (

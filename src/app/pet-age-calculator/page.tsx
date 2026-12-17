@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
 import { PetAgeCalculator } from "@/components/pet-age-calculator";
 import { petPageContent } from "@/lib/pet-tree-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Pet Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Pet Age Calculator – Dog & Cat Human Years | AgeCalc",
   description:
-    "Estimate dog or cat human-equivalent age using staged, size-aware guidance. Results are estimates, not veterinary advice.",
-};
+    "Estimate dog or cat human-equivalent age using simple size-aware stages. Compare results clearly and remember that pet estimates are not veterinary advice.",
+  path: "/pet-age-calculator",
+});
 
 export default function PetAgeCalculatorPage() {
   return (

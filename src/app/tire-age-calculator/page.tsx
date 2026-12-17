@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
 import { TireAgeCalculator } from "@/components/tire-age-calculator";
 import { tirePageContent } from "@/lib/korean-lunar-tire-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Tire Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Tire Age Calculator – Read DOT Code & Tire Age | AgeCalc",
   description:
-    "Decode the last four digits of a tire DOT date code and calculate a week-based calendar age estimate.",
-};
+    "Read a tire DOT code and calculate the manufacture week and estimated age with clear limits. This tool does not judge tire safety.",
+  path: "/tire-age-calculator",
+});
 
 export default function TireAgeCalculatorPage() {
   return (
@@ -17,7 +19,6 @@ export default function TireAgeCalculatorPage() {
       relatedCalculators={[
         { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },
         { label: "Lunar Age Calculator", href: "/lunar-age-calculator" },
-        { label: "Online Age Calculator", href: "/" },
       ]}
       sections={tirePageContent}
       subtitle="Use this tire age calculator to interpret the last four digits of a DOT date code and estimate calendar age from its production week. This is general date information, not a tire safety verdict."

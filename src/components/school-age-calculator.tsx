@@ -170,7 +170,7 @@ export function SchoolAgeCalculator() {
         >
           {Array.from({ length: 19 }, (_, age) => age).map((age) => (
             <option key={age} value={age}>
-              {age} years
+              {age === 1 ? "1 year" : `${age} years`}
             </option>
           ))}
         </select>

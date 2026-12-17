@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
 import { TreeAgeCalculator } from "@/components/tree-age-calculator";
 import { treePageContent } from "@/lib/pet-tree-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Tree Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Tree Age Calculator – Age from Circumference | AgeCalc",
   description:
-    "Estimate a tree age range from trunk circumference, diameter in inches, and a user-selected example growth-factor band.",
-};
+    "Estimate tree age from trunk circumference or diameter and a selected growth-factor band for a clear range, not a definitive biological measurement.",
+  path: "/tree-age-calculator",
+});
 
 export default function TreeAgeCalculatorPage() {
   return (

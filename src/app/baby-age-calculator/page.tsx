@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { BabyAgeCalculator } from "@/components/baby-age-calculator";
 import { CalculatorPage } from "@/components/calculator-page";
 import { babyPageContent } from "@/lib/tool-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Baby Age Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Baby Age Calculator – Months, Weeks & Corrected Age | AgeCalc",
   description:
-    "Calculate a baby's age in months and days, weeks and days, with an optional due-date corrected age.",
-};
+    "Calculate baby age in months and weeks, plus corrected age for premature births. Enter birth and due dates for a clear instant result.",
+  path: "/baby-age-calculator",
+});
 
 export default function BabyAgeCalculatorPage() {
   return (

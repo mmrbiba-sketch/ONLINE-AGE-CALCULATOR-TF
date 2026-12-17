@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { BlogIndexPage } from "@/components/blog-index-page";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Age Calculation Guides",
-  description:
-    "Browse practical AgeCalc guides to calendar age, birthdays, age systems, and date-based estimates.",
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Age Calculation Guides & Examples | AgeCalc Blog",
+  description: "Browse clear age calculation guides with worked examples for birthdays, baby age, school cutoffs, lunar age and calendar date questions.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return <BlogIndexPage />;

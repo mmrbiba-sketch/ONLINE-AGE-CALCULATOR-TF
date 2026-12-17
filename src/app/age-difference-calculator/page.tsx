@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { AgeDifferenceCalculator } from "@/components/age-difference-calculator";
 import { CalculatorPage } from "@/components/calculator-page";
 import { ageDifferencePageContent } from "@/lib/tool-page-content";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Age Difference Calculator",
+export const metadata: Metadata = createPageMetadata({
+  title: "Age Difference Calculator – Compare Two Birth Dates | AgeCalc",
   description:
-    "Compare two dates of birth to calculate a non-negative age difference in years, months, days, and total days.",
-};
+    "Compare two birth dates to find a non-negative difference in years, months and days, with each person's older-age relationship clearly shown.",
+  path: "/age-difference-calculator",
+});
 
 export default function AgeDifferenceCalculatorPage() {
   return (

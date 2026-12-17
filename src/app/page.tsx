@@ -493,6 +493,37 @@ export default function Home() {
           for a straightforward birth-date-to-today comparison.
         </p>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "AgeCalc",
+              url: "https://onlineagecalculator.online/",
+              inLanguage: "en",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "AgeCalc",
+              url: "https://onlineagecalculator.online/",
+              contactPoint: {
+                "@type": "ContactPoint",
+                email: "supportwebmaster899@gmail.com",
+                contactType: "customer support",
+                availableLanguage: ["English"],
+              },
+              founder: {
+                "@type": "Person",
+                name: "Tahir Faheem",
+                url: "https://onlineagecalculator.online/about#tahir-faheem",
+              },
+            },
+          ]),
+        }}
+      />
     </main>
   );
 }

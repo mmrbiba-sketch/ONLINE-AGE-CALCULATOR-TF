@@ -153,7 +153,7 @@ export const ageDifferencePageContent = [
     title: "Examples",
     paragraphs: [
       "For Person A born March 10, 1985 and Person B born June 15, 1990, Person A is older. Five years from the earlier date reaches March 10, 1990. Three more calendar months reach June 10, followed by five days to June 15. The result is 5 years, 3 months, 5 days, and 1,923 days apart.",
-      "If the same two dates are entered in reverse order, Person B is still identified as younger and Person A as older. The displayed duration remains 5 years, 3 months, 5 days. Input order affects the names shown in the older-person sentence, not the sign or size of the difference.",
+      "If the same two dates are entered in reverse order, the earlier birth date still identifies the older person and the displayed duration remains unchanged. Input order only swaps where Person A and Person B are shown; it does not change the elapsed years, months, or days.",
       "If two people share the same birth date, the result is zero years, zero months, zero days, and zero total days. The interface says they share the same birth date rather than claiming that one is older. A zero interval is valid and should not be replaced with a fabricated one-day difference.",
       "Dates close to month ends show why a calendar method matters. When adding a month would land on a day that the target month does not contain, the intermediate date uses that month’s last day. The remaining days then begin from that valid boundary. This convention is applied consistently when either person’s date falls on a long-month day.",
     ],
@@ -268,7 +268,7 @@ export const babyPageContent = [
     paragraphs: [
       "Accurate input is important because changing a birth date or age-on date changes both the calendar breakdown and total days. Day, Month, and Year are separate labelled fields. The calculator rejects impossible combinations such as February 30 and reports an error if the birth date is later than the selected age-on date. It does not leave an outdated result visible after an invalid edit.",
       "Leap years and month lengths are handled by Gregorian date rules. The month calculation clamps a day that does not exist in the target month to that month’s final day. Week totals are calculated from the exact integer day difference. No multiplication by 365.25 and no millisecond division is used for the headline date result.",
-      "The acceptance test for September 1, 2026 to December 15, 2026 checks 3 months, 14 days, 105 total days, and 15 weeks with no remainder. Additional tests cover a future birth date, due-date-not-yet-reached behavior, and shared leap-day/month-end logic. These tests verify the calculation rules, but they cannot verify that a person typed the intended source date.",
+      "The September 1, 2026 to December 15, 2026 example gives 3 months, 14 days, 105 total days, and 15 weeks with no remainder. The method also handles future birth dates, due-date-not-yet-reached behavior, and shared leap-day/month-end logic. Verify that the person entered the intended source date.",
     ],
   },
   {
@@ -407,7 +407,7 @@ export const schoolPageContent = [
     title: "More Calculators",
     paragraphs: [
       "For a full personal age summary, the chronological age calculator reports total days, weeks, the next birthday, and birth weekday. To compare two people, the age difference calculator sorts their birth dates and shows a non-negative interval. The baby age calculator reports months and weeks and supports an optional due-date corrected-age comparison.",
-      "These related tools reuse calendar-based age logic but do not share school-specific assumptions. Return to the homepage for the full tool directory. The school age calculator remains deliberately configurable: select the local cutoff and minimum age instead of relying on a built-in regional rule.",
+      "These related tools reuse calendar-date principles but do not share school-specific assumptions. Return to the homepage for the full tool directory. The school age calculator remains configurable: select the local cutoff and minimum age instead of relying on a built-in regional rule.",
     ],
   },
 ] satisfies CalculatorArticleSection[];

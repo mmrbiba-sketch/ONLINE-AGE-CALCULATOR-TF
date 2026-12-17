@@ -40,10 +40,22 @@ const footerFaqs: FAQItem[] = [
 
 export function SiteFooter() {
   const pathname = usePathname() ?? "/";
-  const faqItems = [
-    ...(calculatorFaqs[pathname] ?? blogFaqs[pathname] ?? defaultFaqs),
-    ...footerFaqs,
-  ];
+  const hideRepeatedFaqStack =
+    pathname === "/about" ||
+    pathname === "/contact" ||
+    pathname === "/privacy-policy" ||
+    pathname === "/terms" ||
+    pathname === "/disclaimer" ||
+    pathname === "/write-for-us" ||
+    pathname === "/sitemap" ||
+    pathname === "/404" ||
+    pathname === "/blog" ||
+    pathname.startsWith("/blog/");
+  const faqItems = hideRepeatedFaqStack
+    ? []
+    : pathname === "/"
+      ? [...defaultFaqs, ...footerFaqs]
+      : calculatorFaqs[pathname] ?? blogFaqs[pathname] ?? [];
   const faqStructuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -89,23 +101,27 @@ export function SiteFooter() {
           <Link href="/sitemap">HTML Sitemap</Link>
         </nav>
 
-        <section aria-labelledby="footer-faq-title" className="footer-faq" id="faq">
-          <h2 id="footer-faq-title">Frequently asked questions</h2>
-          {faqItems.map(({ question, answer }) => (
-            <details key={question}>
-              <summary>{question}</summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </section>
+        {!hideRepeatedFaqStack && (
+          <section aria-labelledby="footer-faq-title" className="footer-faq" id="faq">
+            <h2 id="footer-faq-title">Frequently asked questions</h2>
+            {faqItems.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </section>
+        )}
 
-        <section aria-labelledby="footer-security-title" className="footer-security">
-          <h2 id="footer-security-title">Security</h2>
-          <p>
-            This age calculation runs in your browser. The date you enter here is
-            not submitted to an age-calculation server.
-          </p>
-        </section>
+        {!hideRepeatedFaqStack && (
+          <section aria-labelledby="footer-security-title" className="footer-security">
+            <h2 id="footer-security-title">Security</h2>
+            <p>
+              This age calculation runs in your browser. The date you enter here is
+              not submitted to an age-calculation server.
+            </p>
+          </section>
+        )}
 
         <address className="footer-contact" id="get-in-touch">
           <h2>Get in Touch</h2>
@@ -127,10 +143,12 @@ export function SiteFooter() {
           <span>© 2026 AgeCalc</span>
         </div>
       </div>
-      <script
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
-        type="application/ld+json"
-      />
+      {faqItems.length > 0 && (
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+          type="application/ld+json"
+        />
+      )}
     </footer>
   );
 }

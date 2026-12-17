@@ -40,7 +40,7 @@ export function BlogIndexPage() {
               <span aria-hidden="true">✦</span> Practical age and date guides
             </p>
             <h1 id="blog-title">
-              AgeCalc <span className="gradient-text">Blog</span>
+              Age Calculation <span className="gradient-text">Guides</span>
             </h1>
             <p className="hero-subtitle">
               Clear explanations of calendar age, date conventions, and the
@@ -66,13 +66,18 @@ export function BlogIndexPage() {
                 />
               </Link>
               <div className="blog-post-card-content">
-                <p className="blog-post-author">By {post.author}</p>
+                <p className="blog-post-author">
+                  By <Link href="/about#tahir-faheem">{post.author}</Link>
+                </p>
+                <p className="blog-post-dates">
+                  Published 16 December 2026 · Updated 17 December 2026
+                </p>
                 <h2>
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <p>{post.excerpt}</p>
                 <Link className="blog-read-more" href={`/blog/${post.slug}`}>
-                  Read the guide <span aria-hidden="true">↗</span>
+                  Read {post.title} <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </article>

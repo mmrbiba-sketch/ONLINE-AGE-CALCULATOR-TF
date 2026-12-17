@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { InformationPage } from "@/components/information-page";
 import { informationPages } from "@/lib/information-pages";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: informationPages["privacy-policy"].description,
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Privacy Policy | AgeCalc Online Age Calculator",
+  description: "Review how AgeCalc handles calculator inputs, browser storage, website requests, Google Fonts and optional email or WhatsApp contact.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

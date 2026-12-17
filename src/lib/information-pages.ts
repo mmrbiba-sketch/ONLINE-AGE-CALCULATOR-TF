@@ -32,9 +32,11 @@ export const informationPages: Record<string, InformationPageContent> = {
         ],
       },
       {
-        heading: "Get in touch",
+        heading: "Tahir Faheem",
         paragraphs: [
-          "Questions, corrections, accessibility feedback, and article proposals are welcome. Use the contact page for the available email and WhatsApp details. For editorial submissions, review the Write for Us page before sending a proposal.",
+          "Tahir Faheem is the owner and creator of AgeCalc. He oversees the site’s date-calculation tools, explanations, and editorial updates. The project aims to show its inputs and conventions clearly rather than present unsupported or unexplained results.",
+          "Questions, corrections, accessibility feedback, and article proposals are welcome. AgeCalc does not present calculator formulas or estimates as professional, medical, veterinary, school-placement, legal, or manufacturer advice. Articles and tool pages are reviewed against their stated date rules and updated when errors or changed conventions are identified.",
+          "Contact Tahir Faheem by email at supportwebmaster899@gmail.com or by WhatsApp at +923014077533. No professional qualifications or endorsements are implied beyond the role of site owner and creator.",
         ],
       },
     ],
@@ -83,7 +85,8 @@ export const informationPages: Record<string, InformationPageContent> = {
       {
         heading: "Changes and questions",
         paragraphs: [
-          "This policy describes the current site features and may be updated when those features or service providers change. The contact page provides the current email address for privacy questions or requests.",
+          "AgeCalc does not currently describe a custom analytics or advertising program in the site code. It does not save calculator entries to an account or submit them to an AgeCalc calculation API. Browser memory may retain page state temporarily, and standard hosting logs or external email and WhatsApp services may process technical information.",
+          "This policy describes the inspected current site features and may be updated when those features or service providers change. The contact page provides the current email address for privacy questions or requests.",
         ],
       },
     ],

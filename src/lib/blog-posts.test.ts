@@ -14,12 +14,10 @@ const expectedBlogSlugs = [
   "lunar-age-explained",
   "age-difference-between-two-people",
   "leap-year-birthday-age-calculation",
-  "age-calculation-for-february-29-birthdays",
   "chronological-age-explained",
   "baby-age-in-weeks-and-months",
   "when-do-children-start-school",
   "korean-age-system-explained",
-  "korean-age-vs-international-age",
   "how-to-calculate-dog-age",
   "how-to-calculate-cat-age",
   "how-to-estimate-tree-age",
@@ -42,10 +40,10 @@ function routeSourcePath(href: string) {
 }
 
 describe("blog content and site routes", () => {
-  it("contains the twenty planned, uniquely routed blog articles", () => {
-    expect(blogPosts).toHaveLength(20);
+  it("contains the eighteen retained, uniquely routed blog articles", () => {
+    expect(blogPosts).toHaveLength(18);
     expect(blogPosts.map(({ slug }) => slug)).toEqual(expectedBlogSlugs);
-    expect(new Set(blogPosts.map(({ slug }) => slug)).size).toBe(20);
+    expect(new Set(blogPosts.map(({ slug }) => slug)).size).toBe(18);
     expect(Object.keys(blogFaqs).sort()).toEqual(
       blogPosts.map(({ slug }) => `/blog/${slug}`).sort(),
     );
@@ -64,7 +62,7 @@ describe("blog content and site routes", () => {
   });
 
   it("only lists sitemap pages with a corresponding App Router route", () => {
-    expect(sitePageEntries).toHaveLength(38);
+    expect(sitePageEntries).toHaveLength(36);
     expect(new Set(sitePageEntries.map(({ href }) => href)).size).toBe(
       sitePageEntries.length,
     );

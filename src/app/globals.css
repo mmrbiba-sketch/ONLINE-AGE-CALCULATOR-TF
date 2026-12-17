@@ -4191,6 +4191,40 @@ body {
   line-height: 1.35;
 }
 
+.age-result-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.age-result-actions button {
+  min-height: 38px;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(105deg, #6d47ec, #e52392);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.age-result-actions button:focus-visible,
+.date-field input:focus-visible,
+.calculate-button:focus-visible,
+.back-to-tools:focus-visible {
+  outline: 3px solid #4b68df;
+  outline-offset: 2px;
+}
+
+.total-weeks {
+  margin: 5px auto 0;
+  color: #5d4b69;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 .result-unavailable {
   margin: 13px 0;
   padding: 12px;

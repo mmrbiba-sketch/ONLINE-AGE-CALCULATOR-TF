@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { HtmlSitemapPage } from "@/components/html-sitemap-page";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "HTML Sitemap",
-  description:
-    "Browse the AgeCalc calculator pages, age guides, and site information.",
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "HTML Sitemap | AgeCalc Online Age Calculator",
+  description: "Browse every indexable AgeCalc calculator, age guide and information page in one complete HTML sitemap with direct descriptive links.",
+  path: "/sitemap",
+});
 
 export default function SitemapPage() {
   return <HtmlSitemapPage />;

@@ -22,12 +22,26 @@ export async function generateMetadata({
   }
 
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: `${post.title} | AgeCalc`,
+    description:
+      post.excerpt.length >= 140
+        ? post.excerpt
+        : `${post.excerpt} Learn the method, worked example and calculator to use clearly.`,
+    alternates: { canonical: `/blog/${post.slug}` },
+    robots: { index: true, follow: true },
     openGraph: {
-      title: post.title,
+      title: `${post.title} | AgeCalc`,
       description: post.excerpt,
       type: "article",
+      url: `https://onlineagecalculator.online/blog/${post.slug}`,
+      siteName: "AgeCalc",
+      images: [{ url: `/blog/${post.slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | AgeCalc`,
+      description: post.excerpt,
+      images: [`https://onlineagecalculator.online/blog/${post.slug}/opengraph-image`],
     },
   };
 }

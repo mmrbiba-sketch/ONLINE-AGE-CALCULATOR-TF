@@ -65,7 +65,7 @@ export const petPageContent = [
     id: "accuracy",
     title: "Accuracy",
     paragraphs: [
-      "Automated tests cover the requested medium-dog and cat cases at five years: 42 and 36 human-equivalent years respectively. Additional tests confirm that small and large dog selections change only the later-year factor, and that zero age or an invalid month count produces a friendly error.",
+      "At five years, the medium-dog example gives 42 human-equivalent years and the cat example gives 36. Small and large dog selections change only the later-year factor, while zero age or an invalid month count produces a correction prompt.",
       "The arithmetic is deterministic for the chosen inputs. The underlying estimate retains its fractional value until the interface rounds the visible result. Years and months are validated as whole values and months must be between zero and eleven. Invalid inputs clear the existing result so a previous number cannot be mistaken for an answer to new entries.",
       "The limiting factor is the model, not the arithmetic. A formula cannot encode every breed, size transition, health condition, or individual aging pattern. The phrase “about” and the explicit estimate label communicate uncertainty; they should remain attached if the value is repeated elsewhere.",
       "The calculator does not validate the pet's birth record or infer age from a physical examination. It uses only the age supplied by the user. If the animal's age is uncertain, share that uncertainty with a veterinarian rather than treating this estimate as proof of age or health status.",
@@ -178,7 +178,7 @@ export const treePageContent = [
     id: "accuracy",
     title: "Accuracy",
     paragraphs: [
-      "Automated tests cover the requested 100 cm case: diameter of about 12.5 inches, a midpoint factor of 4.5, and a central estimate of about 56 years. They also verify the medium-band output range and reject zero, non-finite, and otherwise invalid circumference inputs. Unit tests check arithmetic, not tree biology.",
+      "For a 100 cm circumference, the diameter is about 12.5 inches, the midpoint factor is 4.5, and the central estimate is about 56 years. The medium band and invalid-input limits follow the labelled formula; this arithmetic check is not tree biology.",
       "Unit conversion and geometry can be calculated consistently, but the selected growth factor is an illustrative input. Different species and growing environments can produce different rates and trunk forms. The calculator does not present the three bands as universal or exact species-specific facts; users must select the closest example and interpret the result cautiously.",
       "Measurement quality affects the estimate. A circumference taken at the wrong height, around a branch, on a sloped surface, or over an unusual trunk contour may not correspond to the intended measurement. The page specifies 1.4 metres and shows the entered value so the user can check it before relying on the range.",
       "An age estimate from circumference is not equivalent to counting annual rings. Tree-ring methods may require species knowledge, equipment, and interpretation, and even ring patterns can require specialist analysis. This tool neither sees rings nor measures the tree. It applies a simple formula to a user-provided circumference and factor band.",
@@ -221,7 +221,7 @@ export const treePageContent = [
     paragraphs: [
       "Use the pet age calculator for a dog or cat human-age comparison, with the size-dependent dog pattern and a clear estimate label. The online age calculator and chronological age calculator provide human calendar-age results, while the age difference calculator compares two people's birth dates.",
       "The baby age calculator reports age in weeks and months and can compare a due date. The school age calculator checks age on an editable cutoff date and compares a user-selected minimum. The Korean and lunar age calculators present their own separate conventions and average-based estimates.",
-      "All planned tools are linked from the homepage directory, and related calculators are linked here to avoid orphan pages. Choose the tree calculator when you have circumference and want a broad factor-based estimate. For a different question, use the page whose inputs and definitions match that question.",
+      "All available tools are linked from the homepage directory, and related calculators are linked here to help with follow-up questions. Choose the tree calculator when you have circumference and want a broad factor-based estimate. For a different question, use the page whose inputs and definitions match that question.",
     ],
   },
 ] satisfies CalculatorArticleSection[];
