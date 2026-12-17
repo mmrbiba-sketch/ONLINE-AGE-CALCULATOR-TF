@@ -25,7 +25,9 @@ export default function Home() {
           <div className="home-hero-left">
             <div className="hero-copy">
               <p className="eyebrow">
-                <span aria-hidden="true">✦</span> A brighter way to know your age
+                <span aria-hidden="true">✦</span>
+                <span className="hero-eyebrow-line">A BRIGHTER WAY TO KNOW YOUR AGE BY ONLINE</span>
+                <span className="hero-eyebrow-line">AGE CALCULATOR</span>
               </p>
               <h1 id="hero-title">
                 <span className="hero-title-line">Online</span>{" "}

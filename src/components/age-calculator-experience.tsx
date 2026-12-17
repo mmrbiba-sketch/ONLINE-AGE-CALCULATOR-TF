@@ -29,6 +29,86 @@ function formatAgePart(value: number, unit: "year" | "month" | "day"): string {
   return `${value} ${unit}${value === 1 ? "" : "s"}`;
 }
 
+function ToolIcon({ name }: { name: (typeof calculatorTools)[number]["name"] }) {
+  if (name === "School") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <path d="M24 6 4 16l20 10 16-8v12h4V16L24 6Z" fill="#3f68c7" />
+        <path d="M11 21v10c0 5 26 5 26 0V21l-13 7-13-7Z" fill="#5f85de" />
+        <path d="M42 19v14" stroke="#f4b83f" strokeLinecap="round" strokeWidth="3" />
+        <circle cx="42" cy="35" r="3" fill="#f4b83f" />
+      </svg>
+    );
+  }
+  if (name === "Lunar") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <path d="M31 5c-7 4-11 12-10 20 1 9 8 16 17 18-4 2-9 3-14 2C13 43 5 34 5 23 5 12 13 4 24 3c3 0 5 1 7 2Z" fill="#7667d8" />
+        <path d="M37 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#f5c94b" />
+      </svg>
+    );
+  }
+  if (name === "Pet") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <ellipse cx="13" cy="16" rx="5" ry="7" fill="#ef6d95" />
+        <ellipse cx="25" cy="11" rx="5" ry="7" fill="#ef6d95" />
+        <ellipse cx="36" cy="17" rx="5" ry="7" fill="#ef6d95" />
+        <ellipse cx="38" cy="29" rx="5" ry="7" fill="#ef6d95" />
+        <path d="M24 20c-8 0-14 8-14 14 0 7 8 7 14 4 6 3 14 3 14-4 0-6-6-14-14-14Z" fill="#ef8a65" />
+      </svg>
+    );
+  }
+  if (name === "Tree") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <path d="M24 6 12 20h7L8 33h32l-11-13h7L24 6Z" fill="#58a96e" />
+        <path d="M21 31h6l3 12H18l3-12Z" fill="#9a7049" />
+        <circle cx="24" cy="20" r="3" fill="#82c987" />
+      </svg>
+    );
+  }
+  if (name === "Tire") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="19" fill="#3f4c63" />
+        <circle cx="24" cy="24" r="10" fill="#edf1f5" />
+        <circle cx="24" cy="24" r="5" fill="#73839a" />
+        <path d="M24 5v8M24 35v8M5 24h8M35 24h8M10.6 10.6l5.7 5.7M31.7 31.7l5.7 5.7M37.4 10.6l-5.7 5.7M16.3 31.7l-5.7 5.7" stroke="#8f9bb0" strokeLinecap="round" strokeWidth="2" />
+      </svg>
+    );
+  }
+  if (name === "Korean") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="20" fill="#f7f7f7" stroke="#4c5a78" strokeWidth="2" />
+        <path d="M24 4a20 20 0 0 1 0 40 10 10 0 0 1 0-20 10 10 0 0 0 0-20Z" fill="#ed4e7a" />
+        <path d="M24 4a20 20 0 0 0 0 40 10 10 0 0 0 0-20 10 10 0 0 1 0-20Z" fill="#4e73d8" />
+        <circle cx="24" cy="14" r="4" fill="#4e73d8" />
+        <circle cx="24" cy="34" r="4" fill="#ed4e7a" />
+      </svg>
+    );
+  }
+  if (name === "Chronological") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="19" fill="#e9f4ef" stroke="#4d9f86" strokeWidth="3" />
+        <path d="M24 12v13l9 5" fill="none" stroke="#4d9f86" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" />
+      </svg>
+    );
+  }
+  if (name === "Age Difference") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 48 48">
+        <circle cx="15" cy="15" r="7" fill="#ed6d83" />
+        <circle cx="34" cy="15" r="7" fill="#4b69bd" />
+        <path d="M4 40c0-9 5-14 11-14s11 5 11 14H4ZM22 40c0-9 5-14 12-14s10 5 10 14H22Z" fill="#5b82c6" />
+      </svg>
+    );
+  }
+  return null;
+}
+
 function formatCalendarDate(date: CalendarDate | null): string {
   if (!date) return "Complete date required";
 
@@ -215,6 +295,7 @@ function CalculatorDevice({
 
       <button
         className="calculate-button"
+        onPointerDown={onCalculate}
         onClick={onCalculate}
         type={onCalculate ? "button" : "submit"}
       >
@@ -344,14 +425,19 @@ export function AgeCalculatorExperience() {
       ) : (
         <div className="tool-orbit" id="tools">
           {calculatorTools.map((tool, index) => {
-            const label =
+            const labelLineOne =
+              tool.name === "Age Difference"
+                ? "Age Difference"
+                : `${tool.name} Age`;
+            const labelLineTwo = "Calculator";
+            const ariaLabel =
               tool.name === "Age Difference"
                 ? "Age Difference Calculator"
                 : `${tool.name} Age Calculator`;
 
             return (
               <Link
-                aria-label={label}
+                aria-label={ariaLabel}
                 className={`tool-device tool-position-${index + 1} ${tool.color}`}
                 href={tool.href}
                 key={tool.name}
@@ -366,11 +452,14 @@ export function AgeCalculatorExperience() {
                     width={130}
                   />
                 ) : (
-                  <span aria-hidden="true" className="tool-icon">
-                    {tool.icon}
+                  <span aria-hidden="true" className="tool-icon tool-icon-original">
+                    <ToolIcon name={tool.name} />
                   </span>
                 )}
-                <span className="tool-name">{label}</span>
+                <span className="tool-name">
+                  <span>{labelLineOne}</span>
+                  <span>{labelLineTwo}</span>
+                </span>
                 {tool.name === "Baby" && (
                   <span className="tool-popularity-tag">Most Popular</span>
                 )}

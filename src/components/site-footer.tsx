@@ -58,23 +58,15 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-pattern" aria-hidden="true" />
       <div className="footer-inner">
-        <div aria-hidden="true" className="footer-celebration-art">
-          <Image
-            alt=""
-            className="footer-cake-art"
-            height={150}
-            src="/age-girl-cake.svg"
-            width={160}
-          />
-          <Image
-            alt=""
-            className="footer-children-art"
-            height={150}
-            loading="lazy"
-            src="/age-photos/child-17.jpg"
-            width={180}
-          />
-        </div>
+        <Image
+          alt=""
+          aria-hidden="true"
+          className="footer-children-art"
+          height={150}
+          loading="lazy"
+          src="/age-photos/child-20.jpg"
+          width={180}
+        />
         <div className="footer-brand">
           <Link className="footer-logo" href="/">
             AgeCalc
