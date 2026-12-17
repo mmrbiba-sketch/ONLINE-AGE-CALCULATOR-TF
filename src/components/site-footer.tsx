@@ -1,13 +1,49 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { calculatorFaqs, defaultFaqs } from "@/lib/calculator-faqs";
+import {
+  calculatorFaqs,
+  defaultFaqs,
+  type FAQItem,
+} from "@/lib/calculator-faqs";
 import { blogFaqs } from "@/lib/blog-faqs";
+
+const footerFaqs: FAQItem[] = [
+  {
+    question: "Can I calculate my age on a date in the past?",
+    answer:
+      "Yes. Choose the Chronological Age Calculator to enter a comparison date; the homepage calculator compares your birth date with today.",
+  },
+  {
+    question: "What should I do if I enter an incomplete date?",
+    answer:
+      "Fill in the day, month, and year. The calculator will show a clear prompt instead of presenting an incomplete age as a result.",
+  },
+  {
+    question: "Why can a month-end birthday need a calendar adjustment?",
+    answer:
+      "Some months do not have a 29th, 30th, or 31st day. The calculator clamps a month addition to the last valid day of that month.",
+  },
+  {
+    question: "Does the homepage estimate age from a fixed number of days per year?",
+    answer:
+      "No. It calculates completed years, months, and days using calendar dates, and calculates total days separately.",
+  },
+  {
+    question: "Can I use a specialized calculator instead of the homepage tool?",
+    answer:
+      "Yes. The menu links to baby, school, lunar, pet, tree, Korean, tire, chronological, and age-difference calculators.",
+  },
+];
 
 export function SiteFooter() {
   const pathname = usePathname() ?? "/";
-  const faqItems = calculatorFaqs[pathname] ?? blogFaqs[pathname] ?? defaultFaqs;
+  const faqItems = [
+    ...(calculatorFaqs[pathname] ?? blogFaqs[pathname] ?? defaultFaqs),
+    ...footerFaqs,
+  ];
   const faqStructuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -22,6 +58,23 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-pattern" aria-hidden="true" />
       <div className="footer-inner">
+        <div aria-hidden="true" className="footer-celebration-art">
+          <Image
+            alt=""
+            className="footer-cake-art"
+            height={150}
+            src="/age-girl-cake.svg"
+            width={160}
+          />
+          <Image
+            alt=""
+            className="footer-children-art"
+            height={150}
+            loading="lazy"
+            src="/age-photos/child-17.jpg"
+            width={180}
+          />
+        </div>
         <div className="footer-brand">
           <Link className="footer-logo" href="/">
             AgeCalc
@@ -73,7 +126,7 @@ export function SiteFooter() {
             rel="noreferrer"
             target="_blank"
           >
-            WhatsApp support
+            WhatsApp: +923014077533
           </a>
         </address>
 

@@ -16,30 +16,48 @@ export default function Home() {
           <span className="decoration-calendar">🗓️</span>
           <span className="decoration-balloon decoration-balloon-one">🎈</span>
           <span className="decoration-balloon decoration-balloon-two">🎈</span>
+          <span className="decoration-confetti decoration-confetti-one">✦</span>
+          <span className="decoration-confetti decoration-confetti-two">✧</span>
           <span className="decoration-sparkle decoration-sparkle-one">✦</span>
           <span className="decoration-sparkle decoration-sparkle-two">✦</span>
         </div>
         <div className="hero-inner home-hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span aria-hidden="true">✦</span> A brighter way to know your age
-            </p>
-            <h1 id="hero-title">
-              Online Age <span className="gradient-text">Calculator</span>
-            </h1>
-            <p className="hero-subtitle">
-              Find your exact age in years, months, and days with our free online age
-              calculator. Just enter your birthday and let the numbers do the rest.
-            </p>
-            <span className="free-badge">
-              <span aria-hidden="true">✓</span> 100% Free of Cost
-            </span>
+          <div className="home-hero-left">
+            <div className="hero-copy">
+              <p className="eyebrow">
+                <span aria-hidden="true">✦</span> A brighter way to know your age
+              </p>
+              <h1 id="hero-title">
+                <span className="hero-title-line">Online</span>{" "}
+                <span className="gradient-text hero-title-line">Age Calculator</span>
+              </h1>
+              <p className="hero-subtitle">
+                Find your exact age in years, months, and days with our free online
+                age calculator. Just enter your birthday and let the numbers do the
+                rest.
+              </p>
+              <div aria-label="Calculator benefits" className="hero-badges">
+                <span className="free-badge">
+                  <span aria-hidden="true">✓</span> 100% Free of Cost
+                </span>
+                <span className="hero-proof-badge">
+                  <span aria-hidden="true">♡</span> Free &amp; Secure
+                </span>
+                <span className="hero-proof-badge">
+                  <span aria-hidden="true">⚡</span> Instant Result
+                </span>
+              </div>
+            </div>
+            <AgePhotoCarousel />
           </div>
-          <AgeCalculatorExperience />
+          <div className="home-hero-right">
+            <h2 className="tool-network-heading">
+              How Our Age Calculator Tools Are Connected
+            </h2>
+            <AgeCalculatorExperience />
+          </div>
         </div>
       </section>
-
-      <AgePhotoCarousel />
 
       <section aria-labelledby="overview-title" className="content-section overview-section">
         <div className="content-copy">
@@ -71,7 +89,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="benefits-title" className="content-section tinted-section">
+      <section
+        aria-labelledby="benefits-title"
+        className="content-section tinted-section benefit-section"
+      >
         <div className="content-copy">
           <p className="eyebrow">Benefits</p>
           <h2 id="benefits-title">A practical age result, without the mental arithmetic</h2>
@@ -81,6 +102,30 @@ export default function Home() {
             part of the age, and lets you adjust an input to recalculate immediately.
             There is no need to count birthdays on a calendar or subtract month
             numbers by hand.
+          </p>
+          <p>
+            The separate Years, Months, and Days cards make the result easier to
+            scan than a single difficult-to-read number. Each value is calculated
+            from calendar boundaries, while the result line describes the complete
+            interval in plain language. This format is useful for family records,
+            personal planning, and forms that ask for an age in more than one unit.
+            The original date stays available, so a typographical mistake can be
+            corrected without starting over.
+          </p>
+          <p>
+            Because every month can have a different length, the calculator does not
+            assume that a month contains 30 days or that a year contains exactly
+            365. It validates real calendar dates, stops at future birthdays rather
+            than creating a negative age, and applies the same clamped-month and
+            leap-day conventions consistently. That combination gives you a clear
+            human result and a separate day total without mixing the two methods.
+          </p>
+          <p>
+            The tool also keeps the answer easy to use across devices. The same
+            result remains visible without forcing a reload, and the input fields
+            stay large enough to edit on a phone, tablet, or desktop. It is not
+            necessary to create an account or submit personal information merely
+            to perform a date comparison.
           </p>
         </div>
         <div className="benefit-grid">
@@ -116,7 +161,7 @@ export default function Home() {
 
       <section
         aria-labelledby="how-it-works-title"
-        className="content-section"
+        className="content-section guide-section"
         id="how-it-works"
       >
         <div className="content-copy">
@@ -128,6 +173,29 @@ export default function Home() {
             Calculate Age. The result view shows the completed age and keeps the
             fields editable. The calculator uses the current local calendar date as
             its comparison date.
+          </p>
+          <p>
+            Begin with the Day field, move to Month, and finish with the four-digit
+            Year. The input labels remove ambiguity about date order. If the
+            selected year, month, or day is impossible, such as February 30, the
+            calculator asks for a complete valid date instead of silently changing
+            the birthday. Once valid values are entered, the result can be reviewed
+            instantly and edited again when you need to check another date.
+          </p>
+          <p>
+            The comparison date is today&apos;s local calendar date. The browser
+            handles the calendar date without millisecond conversions or time-zone
+            assumptions. After Calculate Age opens the popup, change any field to
+            refresh both the colourful cards and the separate unit view. Use Back
+            to close the result and return to the homepage calculator. No account,
+            sign-up, or payment is required.
+          </p>
+          <p>
+            Keep the birth date, day of birth, and selected year exactly as they
+            appear on your source document. If you edit a value later, review the
+            result again instead of assuming the previous total still applies.
+            Every updated view uses the same calendar-date engine, so the cards,
+            result sentence, and date summary remain consistent.
           </p>
         </div>
         <div className="steps-grid">
@@ -232,6 +300,15 @@ export default function Home() {
             These examples illustrate why the month-and-day portion is calculated
             from calendar boundaries. They also serve as clear checks when you are
             entering dates or comparing the result with another date tool.
+          </p>
+          <p>
+            Calendar examples are most useful when they make the reference date
+            explicit. For a fair comparison, write down both dates, confirm the day
+            and month order, and decide whether the end date is today or a date in
+            the past. The displayed calendar age answers how much complete calendar
+            time has elapsed; total days answers a separate counting question. A
+            leap-day anniversary and a month-end date are especially helpful checks
+            because they reveal hidden rounding assumptions.
           </p>
         </div>
         <div className="example-grid">
@@ -345,11 +422,11 @@ export default function Home() {
             when a decision depends on a specialized definition.
           </p>
           <p>
-            The homepage links to separate calculators for babies, school age, lunar
-            age, pets, trees, Korean age, tires, fitness age, and age difference.
-            Each specialized subject can require its own assumptions. Its dedicated
-            page should explain those assumptions rather than silently mixing them
-            into a general birth-date calculation.
+            The homepage links to separate calculators for baby age, school age,
+            lunar age, pets, trees, Korean age, tire age, chronological age, and age
+            difference. Each specialized subject can require its own assumptions.
+            Its dedicated page should explain those assumptions rather than silently
+            mixing them into a general birth-date calculation.
           </p>
         </div>
       </section>
@@ -395,10 +472,9 @@ export default function Home() {
           <p className="eyebrow">More Calculators</p>
           <h2 id="more-calculators-title">Explore the other age tools</h2>
           <p>
-            The nine linked devices in the hero open dedicated calculator pages as
-            those pages are added to the site. These text links provide another
-            route to the same tools and keep the homepage useful when you are
-            browsing by topic.
+            All nine linked devices in the hero open live calculator pages. These
+            text links provide another route to the same tools and keep the homepage
+            useful when you are browsing by topic.
           </p>
         </div>
         <ul className="tool-text-links">
@@ -409,11 +485,10 @@ export default function Home() {
           ))}
         </ul>
         <p className="content-copy more-tools-note">
-          The chronological age calculator is planned as an additional page, not as
-          a tenth homepage device. Tool-specific pages will describe their own
-          methods, show their calculator in the hero, and link back to related
-          resources. The general online age calculator remains the place for a
-          straightforward birth-date-to-today comparison.
+          Chronological age is one of the nine homepage tools. Each calculator
+          explains its method, shows the calculator in its hero, and links back to
+          related resources. The general online age calculator remains the place
+          for a straightforward birth-date-to-today comparison.
         </p>
       </section>
     </main>

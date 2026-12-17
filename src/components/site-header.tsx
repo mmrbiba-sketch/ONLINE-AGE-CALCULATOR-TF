@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { calculatorTools } from "@/lib/tools";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -26,11 +27,29 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav aria-label="Main navigation" className="main-navigation">
-          {navigation.map((item) => (
-            <Link href={item.href} key={item.label}>
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) =>
+            item.label === "Tools" ? (
+              <details className="tools-menu" key={item.label}>
+                <summary>
+                  Tools <span aria-hidden="true">⌄</span>
+                </summary>
+                <div aria-label="Age calculator tools" className="tools-menu-panel">
+                  {calculatorTools.map((tool) => (
+                    <Link href={tool.href} key={tool.name}>
+                      <span aria-hidden="true">{tool.icon}</span>
+                      {tool.name === "Age Difference"
+                        ? "Age Difference Calculator"
+                        : `${tool.name} Age Calculator`}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <Link href={item.href} key={item.label}>
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
         <Link className="header-cta" href="/#tools">
           Try the Calculator <span aria-hidden="true">↗</span>

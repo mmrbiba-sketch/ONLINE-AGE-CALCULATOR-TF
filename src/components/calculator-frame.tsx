@@ -7,6 +7,9 @@ type CalculatorFrameProps = {
   title: string;
   children: ReactNode;
   onSubmit: FormEventHandler<HTMLFormElement>;
+  illustrationSrc?: string;
+  illustrationAlt?: string;
+  description?: string;
 };
 
 export function CalculatorFrame({
@@ -15,6 +18,9 @@ export function CalculatorFrame({
   title,
   children,
   onSubmit,
+  illustrationSrc = "/age-calc-illustration.svg",
+  illustrationAlt = "",
+  description,
 }: CalculatorFrameProps) {
   return (
     <form className="calculator-device" onSubmit={onSubmit}>
@@ -35,13 +41,14 @@ export function CalculatorFrame({
             <h2>{title}</h2>
           </div>
           <Image
-            alt=""
+            alt={illustrationAlt}
             className="calendar-illustration"
             height={76}
-            src="/age-calc-illustration.svg"
+            src={illustrationSrc}
             width={86}
           />
         </div>
+        {description && <p className="device-subtitle">{description}</p>}
         {children}
       </div>
     </form>
