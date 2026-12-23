@@ -21,17 +21,23 @@ export async function generateMetadata({
     return { title: "Blog post not found" };
   }
 
+  const description =
+    post.excerpt.length >= 140
+      ? post.excerpt
+      : post.excerpt.length >= 120
+        ? `${post.excerpt} Worked example included.`
+        : post.excerpt.length >= 100
+          ? `${post.excerpt} Worked example and calculator included.`
+          : `${post.excerpt} Learn the method, worked example and calculator clearly.`;
+
   return {
     title: `${post.title} | AgeCalc`,
-    description:
-      post.excerpt.length >= 140
-        ? post.excerpt
-        : `${post.excerpt} Learn the method, worked example and calculator to use clearly.`,
+    description,
     alternates: { canonical: `/blog/${post.slug}` },
     robots: { index: true, follow: true },
     openGraph: {
       title: `${post.title} | AgeCalc`,
-      description: post.excerpt,
+      description,
       type: "article",
       url: `https://onlineagecalculator.online/blog/${post.slug}`,
       siteName: "AgeCalc",
@@ -40,7 +46,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | AgeCalc`,
-      description: post.excerpt,
+      description,
       images: [`https://onlineagecalculator.online/blog/${post.slug}/opengraph-image`],
     },
   };

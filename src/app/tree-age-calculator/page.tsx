@@ -22,6 +22,7 @@ export default function TreeAgeCalculatorPage() {
         { label: "Lunar Age Calculator", href: "/lunar-age-calculator" },
       ]}
       sections={treePageContent}
+      directAnswer="Quick answer: measure the trunk circumference at 1.4 metres to estimate a tree age range from diameter and a growth-factor band."
       subtitle="This tree age calculator estimates an age range from circumference measured at 1.4 metres, converted to diameter in inches, and a growth-factor band you choose. Results are estimates only."
       title="Tree Age Calculator"
     />

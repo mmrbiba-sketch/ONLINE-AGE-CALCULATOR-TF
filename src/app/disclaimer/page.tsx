@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Disclaimer | AgeCalc Online Age Calculator",
-  description: "Understand the limits of exact calendar calculations and lunar, pet, tree and tire estimates before using AgeCalc results for decisions.",
+  description: "Understand the limits of exact calendar calculations and lunar, pet, tree and tire estimates before using AgeCalc results for decisions. Please read first.",
   path: "/disclaimer",
 });
 

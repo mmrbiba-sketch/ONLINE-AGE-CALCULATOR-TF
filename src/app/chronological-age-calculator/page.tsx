@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Chronological Age Calculator – Years, Months & Days | AgeCalc",
   description:
-    "Calculate chronological age from birth date to a chosen date in years, months and days, with total days, weeks and birthday details.",
+    "Calculate chronological age from birth date to a chosen date in years, months and days, with total days, weeks and birthday details. Free and instant.",
   path: "/chronological-age-calculator",
 });
 
@@ -22,6 +22,7 @@ export default function ChronologicalAgeCalculatorPage() {
         { label: "School Age Calculator", href: "/school-age-calculator" },
       ]}
       sections={chronologicalPageContent}
+      directAnswer="Quick answer: chronological age is the exact calendar time from your birth date to a chosen date, shown in completed years, months and days."
       subtitle="Use this chronological age calculator to find calendar age, total days and weeks lived, your next birthday, and the weekday you were born."
       title="Chronological Age Calculator"
     />

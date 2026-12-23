@@ -10,6 +10,11 @@ export const defaultFaqs: FAQItem[] = [
       "Yes. You can use the online age calculator without paying or creating an account.",
   },
   {
+    question: "How do I calculate my child's age?",
+    answer:
+      "Enter your child's date of birth in the homepage calculator for exact age in years, months and days. Use the baby age calculator for months and weeks, or the school age calculator to check age on a school cutoff date.",
+  },
+  {
     question: "How does the calculator show my age?",
     answer:
       "It shows completed years, months, and days between your date of birth and today.",
@@ -35,6 +40,11 @@ export const calculatorFaqs: Record<string, FAQItem[]> = {
     },
   ],
   "/age-difference-calculator": [
+    {
+      question: "How do I calculate age between two dates?",
+      answer:
+        "Enter both birth dates in this age calculator between two dates. It orders the dates from older to younger and shows the exact interval in years, months, days and total days.",
+    },
     {
       question: "Can the age difference be negative?",
       answer:

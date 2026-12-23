@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "School Age Calculator – Check School Starting Age | AgeCalc",
   description:
-    "Check a child's age on an editable school cutoff date and compare it with a chosen minimum age for clear, non-binding planning.",
+    "Check a child's age on an editable school cutoff date and compare it with a chosen minimum age for clear, non-binding planning. Free, instant and private.",
   path: "/school-age-calculator",
 });
 
@@ -25,6 +25,7 @@ export default function SchoolAgeCalculatorPage() {
         { label: "Baby Age Calculator", href: "/baby-age-calculator" },
       ]}
       sections={schoolPageContent}
+      directAnswer="Quick answer: enter your child's birth date and a school cutoff date to see their exact age on that date and compare it with a minimum age."
       subtitle="Calculate a child’s exact age on an editable cutoff date and compare it with a minimum age you select. Cutoff rules vary by location."
       title="School Age Calculator"
     />

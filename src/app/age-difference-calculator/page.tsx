@@ -25,6 +25,7 @@ export default function AgeDifferenceCalculatorPage() {
         { label: "School Age Calculator", href: "/school-age-calculator" },
       ]}
       sections={ageDifferencePageContent}
+      directAnswer="Quick answer: enter two birth dates and the calculator shows who is older and the exact age gap in years, months, days and total days."
       subtitle="Compare two birth dates with this age difference calculator. See who is older and the exact non-negative interval in calendar years, months, days, and total days."
       title="Age Difference Calculator"
     />

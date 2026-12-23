@@ -22,6 +22,7 @@ export default function PetAgeCalculatorPage() {
         { label: "Age Difference Calculator", href: "/age-difference-calculator" },
       ]}
       sections={petPageContent}
+      directAnswer="Quick answer: enter your dog or cat age to estimate its human-equivalent age using size-aware stages; the result is an estimate, not veterinary advice."
       subtitle="Use this pet age calculator to estimate human-equivalent age for a dog or cat. Dog size changes the later-year estimate; breed and health vary, so every result is an estimate, not veterinary advice."
       title="Pet Age Calculator"
     />

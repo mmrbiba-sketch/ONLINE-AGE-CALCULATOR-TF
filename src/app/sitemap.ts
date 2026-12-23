@@ -6,6 +6,7 @@ const siteOrigin = "https://onlineagecalculator.online";
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitePageEntries.map((page) => ({
     url: new URL(page.href, siteOrigin).toString(),
+    lastModified: new Date("2026-12-23"),
     changeFrequency: page.href.startsWith("/blog/") ? "yearly" : "monthly",
     priority:
       page.href === "/"
