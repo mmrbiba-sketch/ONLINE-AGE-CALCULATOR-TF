@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Terms of Use | AgeCalc Online Age Calculator",
-  description: "Read the terms for using AgeCalc calculators and guides, including accurate-date responsibilities, estimate limits and permitted use.",
+  description: "Read the terms for using AgeCalc calculators and guides, including accurate-date responsibilities, estimate limits and permitted use. Free tools, clear limits.",
   path: "/terms",
 });
 

@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Write for Us – Age Calculation Guides | AgeCalc",
-  description: "Submit an original, accurate and relevant age-calculation article proposal for editorial review by AgeCalc owner Tahir Faheem.",
+  description: "Submit an original, accurate and relevant age-calculation article proposal for editorial review by AgeCalc owner Tahir Faheem. Clear guidance for contributors.",
   path: "/write-for-us",
 });
 

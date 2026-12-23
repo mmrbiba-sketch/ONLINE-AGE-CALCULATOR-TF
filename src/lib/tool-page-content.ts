@@ -104,6 +104,14 @@ export const chronologicalPageContent = [
 
 export const ageDifferencePageContent = [
   {
+    id: "age-between-two-dates",
+    title: "Age Calculator Between Two Dates",
+    paragraphs: [
+      "This age calculator between two dates finds the exact calendar interval between two birth dates. Enter both dates and it shows who is older, plus the gap in completed years, months and days and the total number of days between the dates.",
+      "For example, birth dates of 10 March 1985 and 15 June 1990 are 5 years, 3 months and 5 days apart, a total of 1,923 days. Reversing the order of the two dates changes only the older-person label, never the size of the gap.",
+    ],
+  },
+  {
     id: "overview",
     title: "Overview",
     paragraphs: [

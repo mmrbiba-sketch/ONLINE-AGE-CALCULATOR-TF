@@ -16,6 +16,7 @@ type CalculatorPageProps = {
   title: string;
   keyword: string;
   subtitle: string;
+  directAnswer?: string;
   calculator: ReactNode;
   sections: CalculatorArticleSection[];
   relatedCalculators: RelatedCalculator[];
@@ -25,6 +26,7 @@ export function CalculatorPage({
   title,
   keyword,
   subtitle,
+  directAnswer,
   calculator,
   sections,
   relatedCalculators,
@@ -70,6 +72,8 @@ export function CalculatorPage({
       "@type": "Organization",
       name: "AgeCalc",
       url: "https://onlineagecalculator.online/",
+      logo: "https://onlineagecalculator.online/apple-touch-icon.png",
+      email: "supportwebmaster899@gmail.com",
     },
   };
 
@@ -106,6 +110,7 @@ export function CalculatorPage({
               <span className="gradient-text">Calculator</span>
             </h1>
             <p className="hero-subtitle">{subtitle}</p>
+            {directAnswer && <p className="direct-answer">{directAnswer}</p>}
             <span className="free-badge">
               <span aria-hidden="true">✓</span> 100% Free of Cost
             </span>

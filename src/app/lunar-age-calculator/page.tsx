@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/page-metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "Lunar Age Calculator – Lunar Years & Moons | AgeCalc",
   description:
-    "Explore exact calendar age alongside clearly labelled average lunar years and moon cycles for a useful lunar age estimate.",
+    "Explore exact calendar age alongside clearly labelled average lunar years and moon cycles for a useful lunar age estimate. Free and instant to use today.",
   path: "/lunar-age-calculator",
 });
 
@@ -22,6 +22,7 @@ export default function LunarAgeCalculatorPage() {
         { label: "Age Difference Calculator", href: "/age-difference-calculator" },
       ]}
       sections={lunarPageContent}
+      directAnswer="Quick answer: lunar age estimates how many average moon cycles you have lived, shown beside your exact calendar age and clearly labelled as an estimate."
       subtitle="This lunar age calculator shows exact calendar age alongside average-based lunar years and a separate estimate of approximate moons lived. The averages are not calendar conversions."
       title="Lunar Age Calculator"
     />

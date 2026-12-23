@@ -469,7 +469,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="more-calculators-title" className="content-section more-tools-section">
+            <section aria-labelledby="child-age-title" className="content-section tinted-section" id="child-age">
+        <div className="content-copy">
+          <p className="eyebrow">Child age calculator</p>
+          <h2 id="child-age-title">Calculate a child&apos;s exact age</h2>
+          <p>
+            To calculate a child&apos;s age, enter the child&apos;s date of birth
+            in the calculator above. The result shows completed years, months
+            and days, which is the exact calendar age used for school forms,
+            sports groups and birthday planning.
+          </p>
+          <p>
+            For a baby, use the{" "}
+            <a href="/baby-age-calculator">baby age calculator</a> for age in
+            months and weeks plus corrected age. For school entry, use the{" "}
+            <a href="/school-age-calculator">school age calculator</a> to
+            check age on a cutoff date.
+          </p>
+        </div>
+      </section>
+<section aria-labelledby="more-calculators-title" className="content-section more-tools-section">
         <div className="content-copy">
           <p className="eyebrow">More Calculators</p>
           <h2 id="more-calculators-title">Explore the other age tools</h2>
@@ -509,6 +528,8 @@ export default function Home() {
               "@type": "Organization",
               name: "AgeCalc",
               url: "https://onlineagecalculator.online/",
+              logo: "https://onlineagecalculator.online/apple-touch-icon.png",
+              email: "supportwebmaster899@gmail.com",
               contactPoint: {
                 "@type": "ContactPoint",
                 email: "supportwebmaster899@gmail.com",
