@@ -45,6 +45,7 @@ export const informationPageEntries: SitePageEntry[] = [
   },
 ];
 
+const calculatorDescriptions: Record<string, string> = {"Baby": "Calculate a baby age in weeks, months, and days from the birth date, with corrected age explained.", "School": "Check a child school age against a cutoff date using exact calendar dates.", "Lunar": "Estimate lunar age and lunar birthday cycles from a birth date, clearly labelled as an estimate.", "Pet": "Estimate a dog or cat age in human years with the method and limits explained.", "Tree": "Estimate tree age from trunk circumference and growth factor, clearly labelled as an estimate.", "Korean": "Compare Korean counting age with international legal age from a birth date.", "Tire": "Read a tire DOT date code to find the manufacture week, year, and tire age.", "Chronological": "Calculate chronological age in completed years, months, and days from a birth date.", "Age Difference": "Calculate the exact age difference between two birth dates in years, months, and days."};
 export const calculatorPageEntries: SitePageEntry[] = calculatorTools.map(
   ({ name, href }) => ({
     title:
@@ -54,7 +55,7 @@ export const calculatorPageEntries: SitePageEntry[] = calculatorTools.map(
           ? "Age Difference Calculator"
           : `${name} Age Calculator`,
     href,
-    description: `Open the ${name.toLowerCase()} age calculator.`,
+    description: calculatorDescriptions[name] ?? `Open the ${name.toLowerCase()} age calculator.`,
   }),
 );
 
