@@ -33,6 +33,7 @@ export function CalculatorPage({
 }: CalculatorPageProps) {
   const breadcrumbItems = [
     { name: "Home", item: "https://onlineagecalculator.online/" },
+    { name: "Online Age Calculator", item: "https://onlineagecalculator.online/" },
     {
       name: title,
       item: `https://onlineagecalculator.online/${keyword
@@ -52,17 +53,13 @@ export function CalculatorPage({
   };
   const softwareStructuredData = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "WebApplication",
     name: title,
     url: `https://onlineagecalculator.online/${keyword.toLowerCase().replaceAll(" ", "-")}`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires a modern web browser",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    isAccessibleForFree: true,
     author: {
       "@type": "Person",
       name: "Tahir Faheem",
@@ -95,6 +92,9 @@ export function CalculatorPage({
               <li>
                 <Link href="/">Home</Link>
               </li>
+              <li>
+                <Link href="/">Online Age Calculator</Link>
+              </li>
               <li aria-current="page">{title}</li>
             </ol>
           </nav>
@@ -120,6 +120,23 @@ export function CalculatorPage({
       </section>
 
       <div className="tool-content">
+        <section aria-labelledby="example-table-title" className="content-section">
+          <div className="content-copy">
+            <p className="eyebrow">Worked example</p>
+            <h2 id="example-table-title">{title} example at a glance</h2>
+            <div className="blog-table-wrap">
+              <table className="blog-table">
+                <caption>What this calculator uses and what it returns</caption>
+                <thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td>Input</td><td>{directAnswer ?? subtitle}</td></tr>
+                  <tr><td>Method</td><td>Calendar dates are compared directly; estimates are labelled where a tool cannot give an exact calendar age.</td></tr>
+                  <tr><td>Result</td><td>The result is shown in plain units so it can be checked against the dates entered.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
         {sections.map((section) => (
           <section
             aria-labelledby={`${section.id}-title`}

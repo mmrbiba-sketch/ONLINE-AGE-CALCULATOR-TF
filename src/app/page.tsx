@@ -38,6 +38,11 @@ export default function Home() {
                 age calculator. Just enter your birthday and let the numbers do the
                 rest.
               </p>
+              <p className="direct-answer">
+                Quick answer: an online age calculator compares a date of birth
+                with today or another date and returns completed years, months,
+                and days using real calendar months and leap years.
+              </p>
               <div aria-label="Calculator benefits" className="hero-badges">
                 <span className="free-badge">
                   <span aria-hidden="true">✓</span> 100% Free of Cost
@@ -522,6 +527,17 @@ export default function Home() {
               name: "AgeCalc",
               url: "https://onlineagecalculator.online/",
               inLanguage: "en",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              name: "Online Age Calculator",
+              url: "https://onlineagecalculator.online/",
+              applicationCategory: "UtilitiesApplication",
+              operatingSystem: "Any",
+              browserRequirements: "Requires a modern web browser",
+              isAccessibleForFree: true,
+              author: { "@type": "Person", name: "Tahir Faheem", url: "https://onlineagecalculator.online/about#tahir-faheem" },
             },
             {
               "@context": "https://schema.org",

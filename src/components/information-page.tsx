@@ -26,10 +26,20 @@ export function InformationPage({ content, path }: InformationPageProps) {
       },
     ],
   };
+  const webPageStructuredData = {
+    "@context": "https://schema.org",
+    "@type": path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage",
+    name: content.title,
+    description: content.description,
+    url: pageUrl,
+    isPartOf: { "@type": "WebSite", name: "AgeCalc", url: "https://onlineagecalculator.online/" },
+    publisher: { "@type": "Organization", name: "AgeCalc", url: "https://onlineagecalculator.online/", logo: "https://onlineagecalculator.online/apple-touch-icon.png", email: "supportwebmaster899@gmail.com" },
+  };
   const pageStructuredData =
     path === "/about"
       ? [
           breadcrumbStructuredData,
+          webPageStructuredData,
           {
             "@context": "https://schema.org",
             "@type": "Person",
@@ -43,7 +53,7 @@ export function InformationPage({ content, path }: InformationPageProps) {
             },
           },
         ]
-      : [breadcrumbStructuredData];
+      : [breadcrumbStructuredData, webPageStructuredData];
 
   return (
     <main>

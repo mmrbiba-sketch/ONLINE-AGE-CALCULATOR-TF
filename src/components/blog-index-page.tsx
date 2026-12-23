@@ -70,7 +70,7 @@ export function BlogIndexPage() {
                   By <Link href="/about#tahir-faheem">{post.author}</Link>
                 </p>
                 <p className="blog-post-dates">
-                  Published 16 December 2026 · Updated 17 December 2026
+                  Published 16 December 2026 · Updated 23 December 2026
                 </p>
                 <h2>
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
@@ -93,7 +93,14 @@ export function BlogIndexPage() {
       </section>
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbStructuredData),
+          __html: JSON.stringify([breadcrumbStructuredData, {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Age Calculation Guides",
+            url: "https://onlineagecalculator.online/blog",
+            isPartOf: { "@type": "WebSite", name: "AgeCalc", url: "https://onlineagecalculator.online/" },
+            mainEntity: { "@type": "ItemList", itemListElement: blogPosts.map((post, index) => ({ "@type": "ListItem", position: index + 1, name: post.title, url: `https://onlineagecalculator.online/blog/${post.slug}` })) },
+          }]),
         }}
         type="application/ld+json"
       />
