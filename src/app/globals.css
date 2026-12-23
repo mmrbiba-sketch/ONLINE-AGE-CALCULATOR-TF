@@ -4493,3 +4493,8 @@ section.content-section.benefit-section {
 }
 
 .direct-answer{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.72);font-weight:600;line-height:1.55}
+.blog-table-wrap{overflow-x:auto;margin:0 0 34px}
+.blog-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.blog-table caption{text-align:left;font-weight:700;color:#39284f;padding:12px 14px}
+.blog-table th,.blog-table td{padding:10px 14px;border-top:1px solid #ead9f0;text-align:left;color:#6e657b;font-size:.92rem;line-height:1.6}
+.blog-table th{color:#39284f;background:#fff7f0}

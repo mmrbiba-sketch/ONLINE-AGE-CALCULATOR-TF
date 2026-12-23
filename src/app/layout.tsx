@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://onlineagecalculator.online"),
   icons: {
     icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
       { url: "/favicon.png", type: "image/png" },
       { url: "/icon.svg", type: "image/svg+xml" },
     ],
