@@ -5,6 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://onlineagecalculator.online"),
+  applicationName: "Online Age Calculator",
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
       "Calculate exact age in years, months and days, instantly and privately, with a clear online age calculator.",
     type: "website",
     url: "https://onlineagecalculator.online/",
-    siteName: "AgeCalc",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "AgeCalc Online Age Calculator" }],
+    siteName: "Online Age Calculator",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Online Age Calculator (AgeCalc)" }],
   },
   twitter: {
     card: "summary_large_image",

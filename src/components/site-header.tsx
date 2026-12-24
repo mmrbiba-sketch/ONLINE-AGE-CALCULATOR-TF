@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link aria-label="AgeCalc home" className="brand" href="/">
+        <Link aria-label="Online Age Calculator (AgeCalc) home" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
             <svg viewBox="0 0 24 24">
               <rect height="17" rx="3" width="17" x="3.5" y="4.5" />

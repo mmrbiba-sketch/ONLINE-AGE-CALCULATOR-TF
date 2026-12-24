@@ -98,7 +98,7 @@ export function BlogIndexPage() {
             "@type": "CollectionPage",
             name: "Age Calculation Guides",
             url: "https://onlineagecalculator.online/blog",
-            isPartOf: { "@type": "WebSite", name: "AgeCalc", url: "https://onlineagecalculator.online/" },
+            isPartOf: { "@type": "WebSite", name: "Online Age Calculator", alternateName: "AgeCalc", url: "https://onlineagecalculator.online/" },
             mainEntity: { "@type": "ItemList", itemListElement: blogPosts.map((post, index) => ({ "@type": "ListItem", position: index + 1, name: post.title, url: `https://onlineagecalculator.online/blog/${post.slug}` })) },
           }]),
         }}

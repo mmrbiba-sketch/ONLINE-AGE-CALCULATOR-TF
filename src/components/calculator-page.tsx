@@ -67,7 +67,8 @@ export function CalculatorPage({
     },
     publisher: {
       "@type": "Organization",
-      name: "AgeCalc",
+      name: "Online Age Calculator",
+      alternateName: "AgeCalc",
       url: "https://onlineagecalculator.online/",
       logo: "https://onlineagecalculator.online/apple-touch-icon.png",
       email: "supportwebmaster899@gmail.com",
