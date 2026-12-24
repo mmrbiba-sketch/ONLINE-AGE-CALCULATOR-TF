@@ -26,7 +26,7 @@ export function createPageMetadata({
       description,
       type,
       url,
-      siteName: "AgeCalc",
+      siteName: "Online Age Calculator",
       images: [{ url: image.startsWith("/") ? image : `/${image}`, width: 1200, height: 630, alt: title }],
     },
     twitter: {

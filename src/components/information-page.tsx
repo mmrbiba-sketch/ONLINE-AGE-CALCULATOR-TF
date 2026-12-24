@@ -32,8 +32,8 @@ export function InformationPage({ content, path }: InformationPageProps) {
     name: content.title,
     description: content.description,
     url: pageUrl,
-    isPartOf: { "@type": "WebSite", name: "AgeCalc", url: "https://onlineagecalculator.online/" },
-    publisher: { "@type": "Organization", name: "AgeCalc", url: "https://onlineagecalculator.online/", logo: "https://onlineagecalculator.online/apple-touch-icon.png", email: "supportwebmaster899@gmail.com" },
+    isPartOf: { "@type": "WebSite", name: "Online Age Calculator", alternateName: "AgeCalc", url: "https://onlineagecalculator.online/" },
+    publisher: { "@type": "Organization", name: "Online Age Calculator", alternateName: "AgeCalc", url: "https://onlineagecalculator.online/", logo: "https://onlineagecalculator.online/apple-touch-icon.png", email: "supportwebmaster899@gmail.com" },
   };
   const pageStructuredData =
     path === "/about"
@@ -48,7 +48,8 @@ export function InformationPage({ content, path }: InformationPageProps) {
             jobTitle: "Owner and creator",
             worksFor: {
               "@type": "Organization",
-              name: "AgeCalc",
+              name: "Online Age Calculator",
+              alternateName: "AgeCalc",
               url: "https://onlineagecalculator.online/",
             },
           },

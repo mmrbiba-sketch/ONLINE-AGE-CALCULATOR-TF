@@ -524,7 +524,8 @@ export default function Home() {
             {
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "AgeCalc",
+              name: "Online Age Calculator",
+              alternateName: "AgeCalc",
               url: "https://onlineagecalculator.online/",
               inLanguage: "en",
             },
@@ -532,6 +533,7 @@ export default function Home() {
               "@context": "https://schema.org",
               "@type": "WebApplication",
               name: "Online Age Calculator",
+              alternateName: "AgeCalc",
               url: "https://onlineagecalculator.online/",
               applicationCategory: "UtilitiesApplication",
               operatingSystem: "Any",
@@ -542,7 +544,8 @@ export default function Home() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "AgeCalc",
+              name: "Online Age Calculator",
+              alternateName: "AgeCalc",
               url: "https://onlineagecalculator.online/",
               logo: "https://onlineagecalculator.online/apple-touch-icon.png",
               email: "supportwebmaster899@gmail.com",

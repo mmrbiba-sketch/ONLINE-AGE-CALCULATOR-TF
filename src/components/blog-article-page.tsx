@@ -51,7 +51,8 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "AgeCalc",
+      name: "Online Age Calculator",
+      alternateName: "AgeCalc",
       logo: {
         "@type": "ImageObject",
         url: "https://onlineagecalculator.online/icon.svg",
