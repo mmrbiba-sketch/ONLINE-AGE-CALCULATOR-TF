@@ -13,6 +13,7 @@ export function createPageMetadata({
   path: string;
   type?: "website" | "article";
 }): Metadata {
+  title = title.replace(/ \| AgeCalc$/, " | Online Age Calculator");
   const url = `${origin}${path}`;
   const image = type === "article" ? `${url}/opengraph-image` : `${path === "/" ? "" : path}/opengraph-image`;
 

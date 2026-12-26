@@ -80,8 +80,8 @@ export function SiteFooter() {
           width={180}
         />
         <div className="footer-brand">
-          <Link aria-label="Online Age Calculator (AgeCalc) home" className="footer-logo" href="/">
-            AgeCalc
+          <Link aria-label="Online Age Calculator home" className="footer-logo" href="/">
+            Online Age Calculator
           </Link>
           <p>Simple date tools, designed to make age easier to understand.</p>
           <span className="free-badge footer-free-badge">
@@ -140,7 +140,7 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <span>Made with ❤️ by Web Master Team</span>
-          <span>© 2026 AgeCalc</span>
+          <span>© 2026 Online Age Calculator</span>
         </div>
       </div>
       {faqItems.length > 0 && (
