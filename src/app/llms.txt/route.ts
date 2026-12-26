@@ -6,7 +6,7 @@ export function GET() {
       `- [${title}](https://onlineagecalculator.online${href}): ${description}`,
   );
   const body = [
-    "# AgeCalc",
+    "# Online Age Calculator",
     "",
     "> Online age calculators and guides for exact calendar age, birthdays, and clearly labelled age estimates.",
     "",
@@ -14,11 +14,11 @@ export function GET() {
     "",
     "- Calendar age uses date-only arithmetic and a disclosed February 28 anniversary for February 29 birthdays in non-leap years.",
     "- Estimates are labelled and should not be treated as professional advice.",
-    "- The fitness-age article is informational; AgeCalc has no fitness-age calculator or formula.",
+    "- The fitness-age article is informational; The Online Age Calculator has no fitness-age calculator or formula.",
     "- Author: [Tahir Faheem](https://onlineagecalculator.online/about#tahir-faheem)",
     "- Creator and owner: Tahir Faheem",
     "- Contact: supportwebmaster899@gmail.com",
-    "- Last reviewed: 23 December 2026",
+    "- Last reviewed: 26 December 2026",
     "",
     "## Key definitions",
     "",

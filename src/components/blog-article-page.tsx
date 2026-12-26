@@ -119,6 +119,10 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
               <strong>Quick answer:</strong> {expansion.answerBox}
             </p>
           )}
+          <p>
+            Calculate an exact age with the main{" "}
+            <Link href="/">Online Age Calculator</Link> on the homepage.
+          </p>
           {post.sections.map((section, index) => (
             <section aria-labelledby={`blog-section-${index}`} className="blog-article-section" key={section.heading}>
               <h2 id={`blog-section-${index}`}>{section.heading}</h2>

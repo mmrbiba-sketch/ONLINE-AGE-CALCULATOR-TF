@@ -11,7 +11,7 @@ export const informationPageEntries: SitePageEntry[] = [
   {
     title: "About",
     href: "/about",
-    description: "Learn about AgeCalc and its calendar-based tools.",
+    description: "Learn about the Online Age Calculator and its calendar-based tools.",
   },
   {
     title: "Contact",
@@ -26,7 +26,7 @@ export const informationPageEntries: SitePageEntry[] = [
   {
     title: "Terms of Use",
     href: "/terms",
-    description: "Review the terms for using AgeCalc.",
+    description: "Review the terms for using the Online Age Calculator.",
   },
   {
     title: "Disclaimer",
@@ -36,7 +36,7 @@ export const informationPageEntries: SitePageEntry[] = [
   {
     title: "Write for Us",
     href: "/write-for-us",
-    description: "Read contributor guidance for AgeCalc topics.",
+    description: "Read contributor guidance for Online Age Calculator topics.",
   },
   {
     title: "HTML Sitemap",
@@ -61,7 +61,7 @@ export const calculatorPageEntries: SitePageEntry[] = calculatorTools.map(
 
 export const blogPageEntries: SitePageEntry[] = [
   {
-    title: "AgeCalc Blog",
+    title: "Online Age Calculator Blog",
     href: "/blog",
     description: "Browse practical guides to dates, ages, and age calculations.",
   },

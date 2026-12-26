@@ -13,23 +13,23 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
   },
-  title: "Online Age Calculator – Years, Months & Days | AgeCalc",
+  title: "Online Age Calculator – Years, Months & Days",
   description:
     "Calculate your exact age in years, months and days with a free, instant calendar age calculator. Enter a birth date for a clear and accurate result.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Online Age Calculator – Years, Months & Days | AgeCalc",
+    title: "Online Age Calculator – Years, Months & Days",
     description:
       "Calculate exact age in years, months and days, instantly and privately, with a clear online age calculator.",
     type: "website",
     url: "https://onlineagecalculator.online/",
     siteName: "Online Age Calculator",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Online Age Calculator (AgeCalc)" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Online Age Calculator" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Age Calculator – Years, Months & Days | AgeCalc",
+    title: "Online Age Calculator – Years, Months & Days",
     description:
       "Calculate exact age in years, months and days, instantly and privately, with a clear online age calculator.",
     images: ["/opengraph-image"],
