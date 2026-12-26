@@ -31,21 +31,21 @@ export async function generateMetadata({
           : `${post.excerpt} Learn the method, worked example and calculator clearly.`;
 
   return {
-    title: `${post.title} | AgeCalc`,
+    title: `${post.title} | Online Age Calculator`,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     robots: { index: true, follow: true },
     openGraph: {
-      title: `${post.title} | AgeCalc`,
+      title: `${post.title} | Online Age Calculator`,
       description,
       type: "article",
       url: `https://onlineagecalculator.online/blog/${post.slug}`,
-      siteName: "AgeCalc",
+      siteName: "Online Age Calculator",
       images: [{ url: `/blog/${post.slug}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | AgeCalc`,
+      title: `${post.title} | Online Age Calculator`,
       description,
       images: [`https://onlineagecalculator.online/blog/${post.slug}/opengraph-image`],
     },
