@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { SchoolOnline Age Calculatorulator } from "@/components/school-age-calculator";
+import { SchoolAgeCalculator } from "@/components/school-age-calculator";
 import { schoolPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/school-age-calculator",
 });
 
-export default function SchoolOnline Age CalculatorulatorPage() {
+export default function SchoolAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<SchoolOnline Age Calculatorulator />}
+      calculator={<SchoolAgeCalculator />}
       keyword="school age calculator"
       relatedCalculators={[
         {

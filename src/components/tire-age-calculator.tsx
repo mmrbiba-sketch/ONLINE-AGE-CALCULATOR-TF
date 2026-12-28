@@ -69,7 +69,7 @@ function TireAgeResult({
   );
 }
 
-export function TireOnline Age Calculatorulator() {
+export function TireAgeCalculator() {
   const localToday = useLocalCalendarDate();
   const [dotCode, setDotCode] = useState("");
   const [ageOnOverride, setAgeOnOverride] = useState<DateInputValues | null>(null);

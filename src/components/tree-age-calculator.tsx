@@ -46,7 +46,7 @@ function TreeAgeResult({ result }: { result: TreeAgeEstimate }) {
   );
 }
 
-export function TreeOnline Age Calculatorulator() {
+export function TreeAgeCalculator() {
   const [circumference, setCircumference] = useState("");
   const [unit, setUnit] = useState<"cm" | "in">("cm");
   const [growthRate, setGrowthRate] = useState<TreeGrowthRate>("medium");

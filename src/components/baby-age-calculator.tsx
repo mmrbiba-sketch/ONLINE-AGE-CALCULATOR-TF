@@ -77,7 +77,7 @@ function BabyAgeResult({
   );
 }
 
-export function BabyOnline Age Calculatorulator() {
+export function BabyAgeCalculator() {
   const localToday = useLocalCalendarDate();
   const [birthFields, setBirthFields] = useState<DateInputValues>(emptyDate);
   const [ageOnOverride, setAgeOnOverride] = useState<DateInputValues | null>(null);

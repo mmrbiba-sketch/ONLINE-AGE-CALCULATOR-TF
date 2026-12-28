@@ -60,7 +60,7 @@ function KoreanAgeResult({
   );
 }
 
-export function KoreanOnline Age Calculatorulator() {
+export function KoreanAgeCalculator() {
   const localToday = useLocalCalendarDate();
   const [birthFields, setBirthFields] = useState<DateInputValues>(emptyDate);
   const [ageOnOverride, setAgeOnOverride] = useState<DateInputValues | null>(null);

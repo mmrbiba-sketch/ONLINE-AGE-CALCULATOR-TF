@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { ChronologicalOnline Age Calculatorulator } from "@/components/chronological-age-calculator";
+import { ChronologicalAgeCalculator } from "@/components/chronological-age-calculator";
 import { chronologicalPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/chronological-age-calculator",
 });
 
-export default function ChronologicalOnline Age CalculatorulatorPage() {
+export default function ChronologicalAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<ChronologicalOnline Age Calculatorulator />}
+      calculator={<ChronologicalAgeCalculator />}
       keyword="chronological age calculator"
       relatedCalculators={[
         { label: "Age Difference Calculator", href: "/age-difference-calculator" },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Online Age CalculatorulatorExperience } from "@/components/age-calculator-experience";
+import { AgeCalculatorExperience } from "@/components/age-calculator-experience";
 import { AgePhotoCarousel } from "@/components/age-photo-carousel";
 import { calculatorTools } from "@/lib/tools";
 
@@ -61,7 +61,7 @@ export default function Home() {
             <h2 className="tool-network-heading">
               How Our Age Calculator Tools Are Connected
             </h2>
-            <Online Age CalculatorulatorExperience />
+            <AgeCalculatorExperience />
           </div>
         </div>
       </section>

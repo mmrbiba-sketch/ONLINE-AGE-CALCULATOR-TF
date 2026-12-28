@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { PetOnline Age Calculatorulator } from "@/components/pet-age-calculator";
+import { PetAgeCalculator } from "@/components/pet-age-calculator";
 import { petPageContent } from "@/lib/pet-tree-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/pet-age-calculator",
 });
 
-export default function PetOnline Age CalculatorulatorPage() {
+export default function PetAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<PetOnline Age Calculatorulator />}
+      calculator={<PetAgeCalculator />}
       keyword="pet age calculator"
       relatedCalculators={[
         { label: "Tree Age Calculator", href: "/tree-age-calculator" },

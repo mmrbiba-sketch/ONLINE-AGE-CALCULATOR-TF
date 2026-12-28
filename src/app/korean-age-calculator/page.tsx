@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { KoreanOnline Age Calculatorulator } from "@/components/korean-age-calculator";
+import { KoreanAgeCalculator } from "@/components/korean-age-calculator";
 import { koreanPageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/korean-age-calculator",
 });
 
-export default function KoreanOnline Age CalculatorulatorPage() {
+export default function KoreanAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<KoreanOnline Age Calculatorulator />}
+      calculator={<KoreanAgeCalculator />}
       keyword="korean age calculator"
       relatedCalculators={[
         { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },
