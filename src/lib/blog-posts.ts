@@ -41,7 +41,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Use a consistent calendar convention",
         paragraphs: [
-          "A date such as January 31 has no matching day in February. A useful calculator must define how to handle that boundary. AgeCalc clamps the day to the last valid day of the target month. It also treats February 28 as the birthday for a February 29 birth in a non-leap year; a different organization may publish its own rule.",
+          "A date such as January 31 has no matching day in February. A useful calculator must define how to handle that boundary. Online Age Calculator clamps the day to the last valid day of the target month. It also treats February 28 as the birthday for a February 29 birth in a non-leap year; a different organization may publish its own rule.",
           "A quick year subtraction can be a starting point, but it does not tell you whether this year’s birthday has happened. For a precise result, compare the complete dates and keep the comparison date visible. The online age calculator applies calendar arithmetic and separately reports total days, so a day count is not reconstructed from rounded years.",
         ],
       },
@@ -191,7 +191,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Read the result with its inputs",
         paragraphs: [
-          "A complete result should show both dates used, the older-person label, a calendar breakdown, and—when helpful—the total number of elapsed days. If both dates match, the difference is zero. Month-end dates need a consistent rule; the AgeCalc tool clamps an unavailable day to the last valid day in the target month.",
+          "A complete result should show both dates used, the older-person label, a calendar breakdown, and—when helpful—the total number of elapsed days. If both dates match, the difference is zero. Month-end dates need a consistent rule; the Online Age Calculator tool clamps an unavailable day to the last valid day in the target month.",
           "For example, March 10, 1985 and June 15, 1990 are 5 years, 3 months, and 5 days apart, or 1,923 calendar days. Try the age-difference calculator to compare two dates directly. For a single person’s age from birth to a selected date, use the chronological age calculator instead.",
         ],
       },
@@ -221,7 +221,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Keep the convention visible",
         paragraphs: [
-          "AgeCalc uses February 28 as the birthday in non-leap years for its calendar-age tools. On February 28, 2026, a person born on February 29, 2000 is shown as 26 years, 0 months, and 0 days. The tool uses real calendar dates and does not divide elapsed milliseconds by an average year length.",
+          "Online Age Calculator uses February 28 as the birthday in non-leap years for its calendar-age tools. On February 28, 2026, a person born on February 29, 2000 is shown as 26 years, 0 months, and 0 days. The tool uses real calendar dates and does not divide elapsed milliseconds by an average year length.",
           "This is a product convention for a clear date calculation, not a universal legal rule. If a form, jurisdiction, or organization specifies another definition, follow that instruction. The chronological age calculator explains its convention, and the baby age calculator can be used for a child’s calendar age with the same date-aware engine.",
         ],
       },
@@ -492,7 +492,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Do not treat a comparison as a diagnosis",
         paragraphs: [
           "A fitness-age result should be interpreted only with its method, population, and limitations in view. It is not automatically a medical diagnosis or a complete description of someone’s health. People with health concerns should consult a qualified health professional rather than relying on an unexplained score.",
-          "AgeCalc does not provide a fitness-age calculator or invent a formula for one. The chronological age calculator can calculate calendar age from dates, which is a separate, well-defined task. If you see a fitness-age number elsewhere, review that provider’s documentation and the measurements behind it.",
+          "Online Age Calculator does not provide a fitness-age calculator or invent a formula for one. The chronological age calculator can calculate calendar age from dates, which is a separate, well-defined task. If you see a fitness-age number elsewhere, review that provider’s documentation and the measurements behind it.",
         ],
       },
     ],

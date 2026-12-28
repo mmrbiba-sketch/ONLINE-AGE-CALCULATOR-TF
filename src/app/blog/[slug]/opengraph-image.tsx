@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const title = post?.title ?? "Age Calculation Guide";
   return new ImageResponse(
     <div style={{ width:"100%", height:"100%", display:"flex", flexDirection:"column", justifyContent:"center", background:"linear-gradient(135deg,#fff7f0,#f4efff)", padding:80, color:"#33235f" }}>
-      <div style={{ fontSize:28, color:"#d82c93", fontWeight:700 }}>AgeCalc</div>
+      <div style={{ fontSize:28, color:"#d82c93", fontWeight:700 }}>Online Age Calculator</div>
       <div style={{ fontSize:64, lineHeight:1.1, fontWeight:800, maxWidth:1040 }}>{title}</div>
     </div>,
     { ...size },

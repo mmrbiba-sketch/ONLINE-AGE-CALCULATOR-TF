@@ -4,8 +4,8 @@ import { informationPages } from "@/lib/information-pages";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About AgeCalc – Online Age Calculator by Tahir Faheem",
-  description: "Meet AgeCalc owner and creator Tahir Faheem, learn how the site calculates ages and handles estimate tools, accuracy and updates. Free, with no sign-up needed.",
+  title: "About Online Age Calculator – Online Age Calculator by Tahir Faheem",
+  description: "Meet Online Age Calculator owner and creator Tahir Faheem, learn how the site calculates ages and handles estimate tools, accuracy and updates. Free, with no sign-up needed.",
   path: "/about",
 });
 

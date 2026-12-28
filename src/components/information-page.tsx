@@ -74,7 +74,7 @@ export function InformationPage({ content, path }: InformationPageProps) {
           </nav>
           <div className="hero-copy simple-page-hero-copy">
             <p className="eyebrow">
-              <span aria-hidden="true">✦</span> AgeCalc information
+              <span aria-hidden="true">✦</span> Online Age Calculator information
             </p>
             <h1 id="information-page-title">{content.title}</h1>
             <p className="hero-subtitle">{content.description}</p>
@@ -125,10 +125,10 @@ export function InformationPage({ content, path }: InformationPageProps) {
             </address>
           )}
 
-          <nav aria-label="Explore AgeCalc" className="site-page-links">
-            <h2>Explore AgeCalc</h2>
+          <nav aria-label="Explore Online Age Calculator" className="site-page-links">
+            <h2>Explore Online Age Calculator</h2>
             <Link href="/">Online Age Calculator</Link>
-            <Link href="/blog">AgeCalc Blog</Link>
+            <Link href="/blog">Online Age Calculator Blog</Link>
             <Link href="/sitemap">HTML Sitemap</Link>
           </nav>
         </article>

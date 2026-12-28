@@ -5,7 +5,7 @@ import { ageDifferencePageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Age Difference Calculator – Compare Two Birth Dates | AgeCalc",
+  title: "Age Difference Calculator – Compare Two Birth Dates | Online Age Calculator",
   description:
     "Compare two birth dates to find a non-negative difference in years, months and days, with each person's older-age relationship clearly shown.",
   path: "/age-difference-calculator",

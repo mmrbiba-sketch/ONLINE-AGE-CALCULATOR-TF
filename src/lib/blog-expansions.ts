@@ -58,7 +58,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
         "heading": "Common mistakes that quietly change the answer",
         "paragraphs": [
           "The most common mistake is subtracting years only and stopping there, which overstates age for everyone whose birthday is still ahead in the current year. A second mistake is treating every month as 30 days when counting the leftover days; that shortcut drifts badly around February and around the 31-day months, and it can turn a correct months figure into a wrong one. A third is counting both the birth date and the target date inclusively, which adds a day that has not actually elapsed: on the day you are born, your age is zero days, not one day.",
-          "Month-end birthdays need care too. AgeCalc clamps to the end of a shorter month, so someone born on 31 January reaches one month on 28 February in a non-leap year rather than waiting for a 31 February that never exists. Leap-day births follow a similar convention here: a 29 February birthday is treated as 28 February in non-leap years, so the person turns a year older on 28 February. Other calculators may choose 1 March instead, which is why two tools can disagree by a day for leap-day births without either being careless."
+          "Month-end birthdays need care too. Online Age Calculator clamps to the end of a shorter month, so someone born on 31 January reaches one month on 28 February in a non-leap year rather than waiting for a 31 February that never exists. Leap-day births follow a similar convention here: a 29 February birthday is treated as 28 February in non-leap years, so the person turns a year older on 28 February. Other calculators may choose 1 March instead, which is why two tools can disagree by a day for leap-day births without either being careless."
         ]
       },
       {
@@ -240,7 +240,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
         "heading": "Step-by-step: counting complete months correctly",
         "paragraphs": [
           "First, note the birth date and the target date. Second, count complete years and multiply by twelve to get a starting months figure. Third, from the most recent birthday, count whole calendar months forward, moving to the same date in each following month, and stop before passing the target date. Fourth, count the leftover days from the last monthly anniversary to the target date. The result is complete months plus remaining days, which together rebuild the target date exactly when added back to the birth date.",
-          "Month-end births need the clamping rule. AgeCalc clamps to the end of a shorter month, so a baby born on 31 January completes one month on 28 February in a non-leap year, and a baby born on 29 February 2020 completes twelve months on 28 February 2021. Without clamping, those children would have no monthly anniversary at all in February. When you check your own result, apply the same rule: if the anniversary date does not exist in a month, use that month's last day instead."
+          "Month-end births need the clamping rule. Online Age Calculator clamps to the end of a shorter month, so a baby born on 31 January completes one month on 28 February in a non-leap year, and a baby born on 29 February 2020 completes twelve months on 28 February 2021. Without clamping, those children would have no monthly anniversary at all in February. When you check your own result, apply the same rule: if the anniversary date does not exist in a month, use that month's last day instead."
         ]
       },
       {
@@ -366,7 +366,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
         "heading": "Step-by-step checklist for comparing two birth dates",
         "paragraphs": [
           "First, identify which birth date is earlier; that person is older, and the calculation always runs from the earlier date to the later one, whichever order the dates were entered in. Second, count complete years forward from the earlier date without passing the later date. Third, count complete calendar months from that point, again stopping before overshooting. Fourth, count the remaining days. The three figures together are the age difference, and adding them back onto the earlier birth date should land exactly on the later birth date.",
-          "Apply the same month-end conventions as ordinary age calculation. AgeCalc clamps to the end of a shorter month, so 31 January to 28 February is one complete month, and a 29 February birthday is treated as 28 February in non-leap years, making 29 February 2000 to 28 February 2001 exactly one year. If both people share the same birth date, as with twins born on the same day, the difference is zero, regardless of the times of day they were born, because this calculation works in whole calendar dates."
+          "Apply the same month-end conventions as ordinary age calculation. Online Age Calculator clamps to the end of a shorter month, so 31 January to 28 February is one complete month, and a 29 February birthday is treated as 28 February in non-leap years, making 29 February 2000 to 28 February 2001 exactly one year. If both people share the same birth date, as with twins born on the same day, the difference is zero, regardless of the times of day they were born, because this calculation works in whole calendar dates."
         ]
       },
       {
@@ -386,7 +386,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
     ]
   },
   "leap-year-birthday-age-calculation": {
-    "answerBox": "If you were born on 29 February, AgeCalc treats 28 February as your birthday in a non-leap year, so your completed age increases on 28 February. In a leap year it increases on 29 February itself. Other organisations may use 1 March, so check their rule.",
+    "answerBox": "If you were born on 29 February, Online Age Calculator treats 28 February as your birthday in a non-leap year, so your completed age increases on 28 February. In a leap year it increases on 29 February itself. Other organisations may use 1 March, so check their rule.",
     "table": {
       "caption": "Worked example: born 29 February 2000",
       "headers": [
@@ -403,7 +403,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
         [
           "28 February 2023",
           "23 years",
-          "AgeCalc uses 28 February in a non-leap year."
+          "Online Age Calculator uses 28 February in a non-leap year."
         ],
         [
           "28 February 2024",
@@ -421,7 +421,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
       {
         "heading": "Worked example: a leap-day birthday over four years",
         "paragraphs": [
-          "Suppose someone was born on 29 February 2000. On 27 February 2023 they are still 22, because their 2023 birthday point has not arrived. Under the AgeCalc convention, 28 February 2023 stands in for the missing 29 February, so on that day they turn 23. That is a calculation convention, not a claim that every school, employer, insurer or government office uses the same date.",
+          "Suppose someone was born on 29 February 2000. On 27 February 2023 they are still 22, because their 2023 birthday point has not arrived. Under the Online Age Calculator convention, 28 February 2023 stands in for the missing 29 February, so on that day they turn 23. That is a calculation convention, not a claim that every school, employer, insurer or government office uses the same date.",
           "The next year is different because 2024 is a leap year and 29 February exists. On 28 February 2024 this person is still 23, and on 29 February 2024 they turn 24. Counting the days gives the same picture: from 29 February 2000 to 29 February 2024 is 8,766 days, which is 24 lots of 365 days plus the six leap days in 2004, 2008, 2012, 2016, 2020 and 2024. Writing those four dates in a row is the quickest way to see the pattern: the age holds steady across the end of February 2024, then changes on the leap day itself."
         ]
       },
@@ -429,7 +429,7 @@ export const blogExpansions: Record<string, BlogExpansion> = {
         "heading": "Why 28 February and 1 March both appear",
         "paragraphs": [
           "There are two sensible ways to handle a missing date. One is to move the birthday back to 28 February, the last day of the birth month. The other is to move it forward to 1 March, the first day after February ends. Both preserve one birthday point in every year, but they give different answers for a single day: on 28 February in a non-leap year, the first method says the person has turned a year older and the second says they have not.",
-          "AgeCalc uses 28 February, and stating that openly matters more than pretending there is one universal answer. If an age result affects a form, a deadline, eligibility or a legal document, do not rely on a general calculator alone. Ask the organisation concerned which date it recognises, because its rule, not the calculator's convention, will decide how your age is treated for that purpose. For a birthday celebration either date can be chosen freely, but for an age calculation the chosen convention should be named, so anyone checking the result knows exactly why it changed that day."
+          "Online Age Calculator uses 28 February, and stating that openly matters more than pretending there is one universal answer. If an age result affects a form, a deadline, eligibility or a legal document, do not rely on a general calculator alone. Ask the organisation concerned which date it recognises, because its rule, not the calculator's convention, will decide how your age is treated for that purpose. For a birthday celebration either date can be chosen freely, but for an age calculation the chosen convention should be named, so anyone checking the result knows exactly why it changed that day."
         ]
       },
       {

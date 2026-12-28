@@ -10,7 +10,7 @@ export default function NotFound() {
           The address may be incorrect or the page may have moved. Choose a
           calculator or guide below to continue.
         </p>
-        <nav aria-label="Popular AgeCalc pages" className="related-calculators">
+        <nav aria-label="Popular Online Age Calculator pages" className="related-calculators">
           <Link href="/">Online Age Calculator</Link>
           <Link href="/baby-age-calculator">Baby Age Calculator</Link>
           <Link href="/school-age-calculator">School Age Calculator</Link>
