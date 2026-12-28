@@ -15,7 +15,7 @@ export const blogFaqs: Record<string, FAQItem[]> = {
     {
       question: "How is age counted for someone born on 29 February in a non-leap year?",
       answer:
-        "AgeCalc treats the birthday as 28 February in non-leap years, so the person turns a year older on 28 February. Some other systems use 1 March instead, which can make results differ by one day around that date.",
+        "Online Age Calculator treats the birthday as 28 February in non-leap years, so the person turns a year older on 28 February. Some other systems use 1 March instead, which can make results differ by one day around that date.",
     },
   ],
   "/blog/how-old-am-i-in-days": [
@@ -61,7 +61,7 @@ export const blogFaqs: Record<string, FAQItem[]> = {
     {
       question: "Why does my baby born on 31 January turn one month old on 28 February?",
       answer:
-        "Because February has no 31st day. AgeCalc clamps the monthly anniversary to the last day of the shorter month, so 28 February completes the first month. Without clamping, that baby would have no February anniversary at all.",
+        "Because February has no 31st day. Online Age Calculator clamps the monthly anniversary to the last day of the shorter month, so 28 February completes the first month. Without clamping, that baby would have no February anniversary at all.",
     },
     {
       question: "Is 24 months exactly the same as two years old?",
@@ -107,17 +107,17 @@ export const blogFaqs: Record<string, FAQItem[]> = {
     {
       question: "When is a February 29 birthday reached in a non-leap year?",
       answer:
-        "AgeCalc uses February 28 as the anniversary in non-leap years; an organization may specify another convention for its own purposes.",
+        "Online Age Calculator uses February 28 as the anniversary in non-leap years; an organization may specify another convention for its own purposes.",
     },
     {
       question: "Do leap-day babies only have a birthday every four years?",
       answer:
-        "No. They have a birthday point every year; only the exact calendar date, 29 February, occurs in leap years. In non-leap years AgeCalc uses 28 February, while some people and organisations celebrate or record it on 1 March instead.",
+        "No. They have a birthday point every year; only the exact calendar date, 29 February, occurs in leap years. In non-leap years Online Age Calculator uses 28 February, while some people and organisations celebrate or record it on 1 March instead.",
     },
     {
       question: "Why does my age change on 28 February here but not elsewhere?",
       answer:
-        "Different systems choose different stand-in dates for the missing 29 February. AgeCalc uses 28 February in non-leap years. Another system may use 1 March, so results can differ by one day around the end of February.",
+        "Different systems choose different stand-in dates for the missing 29 February. Online Age Calculator uses 28 February in non-leap years. Another system may use 1 March, so results can differ by one day around the end of February.",
     },
   ],
   "/blog/chronological-age-explained": [
@@ -260,7 +260,7 @@ export const blogFaqs: Record<string, FAQItem[]> = {
     {
       question: "Can a birth date alone determine fitness age?",
       answer:
-        "No. Fitness-age methods vary and require a defined method and measurements; AgeCalc does not provide a fitness-age formula or calculator.",
+        "No. Fitness-age methods vary and require a defined method and measurements; Online Age Calculator does not provide a fitness-age formula or calculator.",
     },
     {
       question: "Does a lower fitness age mean I am medically younger?",

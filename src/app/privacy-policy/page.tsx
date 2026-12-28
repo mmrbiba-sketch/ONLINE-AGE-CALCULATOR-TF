@@ -4,8 +4,8 @@ import { informationPages } from "@/lib/information-pages";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Privacy Policy | AgeCalc Online Age Calculator",
-  description: "Review how AgeCalc handles calculator inputs, browser storage, website requests, Google Fonts and optional email or WhatsApp contact. Your inputs stay private.",
+  title: "Privacy Policy | Online Age Calculator",
+  description: "Review how Online Age Calculator handles calculator inputs, browser storage, website requests, Google Fonts and optional email or WhatsApp contact. Your inputs stay private.",
   path: "/privacy-policy",
 });
 

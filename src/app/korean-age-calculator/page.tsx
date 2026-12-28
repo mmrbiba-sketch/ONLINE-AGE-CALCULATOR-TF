@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { KoreanAgeCalculator } from "@/components/korean-age-calculator";
+import { KoreanOnline Age Calculatorulator } from "@/components/korean-age-calculator";
 import { koreanPageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Korean Age Calculator – Korean vs International Age | AgeCalc",
+  title: "Korean Age Calculator – Korean vs International Age | Online Age Calculator",
   description:
     "Compare Korean counting age with international age using clear calendar dates and understand the current legal-age distinction. Free, instant and clear.",
   path: "/korean-age-calculator",
 });
 
-export default function KoreanAgeCalculatorPage() {
+export default function KoreanOnline Age CalculatorulatorPage() {
   return (
     <CalculatorPage
-      calculator={<KoreanAgeCalculator />}
+      calculator={<KoreanOnline Age Calculatorulator />}
       keyword="korean age calculator"
       relatedCalculators={[
         { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },

@@ -43,7 +43,7 @@ export function HtmlSitemapPage() {
             </p>
             <h1 id="sitemap-title">HTML Sitemap</h1>
             <p className="hero-subtitle">
-              Browse every calculator, guide, and information page on AgeCalc.
+              Browse every calculator, guide, and information page on Online Age Calculator.
             </p>
           </div>
         </div>

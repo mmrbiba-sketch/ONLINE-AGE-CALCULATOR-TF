@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { TireAgeCalculator } from "@/components/tire-age-calculator";
+import { TireOnline Age Calculatorulator } from "@/components/tire-age-calculator";
 import { tirePageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Tire Age Calculator – Read DOT Code & Tire Age | AgeCalc",
+  title: "Tire Age Calculator – Read DOT Code & Tire Age | Online Age Calculator",
   description:
     "Read a tire DOT code and calculate the manufacture week and estimated age with clear limits. This tool does not judge tire safety. Free and instant to check.",
   path: "/tire-age-calculator",
 });
 
-export default function TireAgeCalculatorPage() {
+export default function TireOnline Age CalculatorulatorPage() {
   return (
     <CalculatorPage
-      calculator={<TireAgeCalculator />}
+      calculator={<TireOnline Age Calculatorulator />}
       keyword="tire age calculator"
       relatedCalculators={[
         { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },

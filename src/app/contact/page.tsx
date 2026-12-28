@@ -4,8 +4,8 @@ import { informationPages } from "@/lib/information-pages";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact AgeCalc – Online Age Calculator Support",
-  description: "Contact AgeCalc owner Tahir Faheem for calculator support, corrections or article proposals using the email and WhatsApp details below. Replies by email.",
+  title: "Contact Online Age Calculator – Online Age Calculator Support",
+  description: "Contact Online Age Calculator owner Tahir Faheem for calculator support, corrections or article proposals using the email and WhatsApp details below. Replies by email.",
   path: "/contact",
 });
 
