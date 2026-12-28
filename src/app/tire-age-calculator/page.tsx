@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { TireOnline Age Calculatorulator } from "@/components/tire-age-calculator";
+import { TireAgeCalculator } from "@/components/tire-age-calculator";
 import { tirePageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/tire-age-calculator",
 });
 
-export default function TireOnline Age CalculatorulatorPage() {
+export default function TireAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<TireOnline Age Calculatorulator />}
+      calculator={<TireAgeCalculator />}
       keyword="tire age calculator"
       relatedCalculators={[
         { label: "Chronological Age Calculator", href: "/chronological-age-calculator" },

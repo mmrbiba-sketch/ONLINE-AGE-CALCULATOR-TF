@@ -41,7 +41,7 @@ function PetAgeResult({ result }: { result: PetAgeEstimate }) {
   );
 }
 
-export function PetOnline Age Calculatorulator() {
+export function PetAgeCalculator() {
   const [petKind, setPetKind] = useState<PetKind>("dog");
   const [dogSize, setDogSize] = useState<DogSize>("medium");
   const [ageYears, setAgeYears] = useState("");

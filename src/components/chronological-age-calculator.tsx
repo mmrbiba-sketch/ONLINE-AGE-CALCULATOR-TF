@@ -79,7 +79,7 @@ function ChronologicalResult({
   );
 }
 
-export function ChronologicalOnline Age Calculatorulator() {
+export function ChronologicalAgeCalculator() {
   const [birthFields, setBirthFields] = useState<DateInputValues>(emptyDate);
   const [result, setResult] = useState<ChronologicalDetails | null>(null);
   const [ageOnDate, setAgeOnDate] = useState<CalendarDate | null>(null);

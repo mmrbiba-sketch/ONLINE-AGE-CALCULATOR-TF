@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BabyOnline Age Calculatorulator } from "@/components/baby-age-calculator";
+import { BabyAgeCalculator } from "@/components/baby-age-calculator";
 import { CalculatorPage } from "@/components/calculator-page";
 import { babyPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/baby-age-calculator",
 });
 
-export default function BabyOnline Age CalculatorulatorPage() {
+export default function BabyAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<BabyOnline Age Calculatorulator />}
+      calculator={<BabyAgeCalculator />}
       keyword="baby age calculator"
       relatedCalculators={[
         {

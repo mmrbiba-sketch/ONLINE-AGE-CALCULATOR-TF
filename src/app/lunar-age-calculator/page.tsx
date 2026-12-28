@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorPage } from "@/components/calculator-page";
-import { LunarOnline Age Calculatorulator } from "@/components/lunar-age-calculator";
+import { LunarAgeCalculator } from "@/components/lunar-age-calculator";
 import { lunarPageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
@@ -11,10 +11,10 @@ export const metadata: Metadata = createPageMetadata({
   path: "/lunar-age-calculator",
 });
 
-export default function LunarOnline Age CalculatorulatorPage() {
+export default function LunarAgeCalculatorPage() {
   return (
     <CalculatorPage
-      calculator={<LunarOnline Age Calculatorulator />}
+      calculator={<LunarAgeCalculator />}
       keyword="lunar age calculator"
       relatedCalculators={[
         { label: "Korean Age Calculator", href: "/korean-age-calculator" },

@@ -69,7 +69,7 @@ function LunarAgeResult({
   );
 }
 
-export function LunarOnline Age Calculatorulator() {
+export function LunarAgeCalculator() {
   const localToday = useLocalCalendarDate();
   const [birthFields, setBirthFields] = useState<DateInputValues>(emptyDate);
   const [ageOnOverride, setAgeOnOverride] = useState<DateInputValues | null>(null);

@@ -68,7 +68,7 @@ function SchoolAgeResult({
   );
 }
 
-export function SchoolOnline Age Calculatorulator() {
+export function SchoolAgeCalculator() {
   const localToday = useLocalCalendarDate();
   const [birthFields, setBirthFields] = useState<DateInputValues>(emptyDate);
   const [cutoffOverride, setCutoffOverride] = useState<DateInputValues | null>(
