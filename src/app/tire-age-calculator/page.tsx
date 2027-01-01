@@ -5,7 +5,7 @@ import { tirePageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Tire Age Calculator – Read DOT Code & Tire Age | Online Age Calculator",
+  title: "Tire Age Calculator – Read DOT Code & Tire Age",
   description:
     "Read a tire DOT code and calculate the manufacture week and estimated age with clear limits. This tool does not judge tire safety. Free and instant to check.",
   path: "/tire-age-calculator",

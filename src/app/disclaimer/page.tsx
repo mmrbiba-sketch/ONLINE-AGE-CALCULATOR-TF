@@ -4,8 +4,8 @@ import { informationPages } from "@/lib/information-pages";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Disclaimer | Online Age Calculator",
-  description: "Understand the limits of exact calendar calculations and lunar, pet, tree and tire estimates before using Online Age Calculator results for decisions. Please read first.",
+  title: "Disclaimer",
+  description: "Understand the limits of exact calendar calculations and lunar, pet, tree and tire estimates before using Online Age Calculator results.",
   path: "/disclaimer",
 });
 

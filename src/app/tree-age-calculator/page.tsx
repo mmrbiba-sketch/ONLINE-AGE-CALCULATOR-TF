@@ -5,7 +5,7 @@ import { treePageContent } from "@/lib/pet-tree-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Tree Age Calculator – Age from Circumference | Online Age Calculator",
+  title: "Tree Age Calculator – Age from Circumference",
   description:
     "Estimate tree age from trunk circumference or diameter and a selected growth-factor band for a clear range, not a definitive biological measurement.",
   path: "/tree-age-calculator",

@@ -3729,6 +3729,17 @@ body {
   line-height: 1.35;
 }
 
+.age-unit-results dd {
+  overflow-wrap: anywhere;
+}
+
+.copy-feedback {
+  align-self: center;
+  color: #2e7d5b;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .age-result-line {
   margin: 0;
   padding: 10px 12px;

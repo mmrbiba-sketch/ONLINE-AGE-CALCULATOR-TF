@@ -4,8 +4,8 @@ import { informationPages } from "@/lib/information-pages";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Terms of Use | Online Age Calculator",
-  description: "Read the terms for using Online Age Calculator calculators and guides, including accurate-date responsibilities, estimate limits and permitted use. Free tools, clear limits.",
+  title: "Terms of Use",
+  description: "Read the terms for using Online Age Calculator tools and guides, including accurate-date responsibilities, estimate limits and permitted use.",
   path: "/terms",
 });
 

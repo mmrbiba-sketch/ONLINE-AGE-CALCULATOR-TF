@@ -43,7 +43,7 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
     mainEntityOfPage: postUrl,
     image: `https://onlineagecalculator.online/blog/${post.slug}/opengraph-image`,
     datePublished: "2026-12-16",
-    dateModified: "2026-12-23",
+    dateModified: "2027-01-01",
     author: {
       "@type": "Person",
       name: post.author,
@@ -71,9 +71,9 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
     })),
   };
   const currentIndex = blogPosts.findIndex((item) => item.slug === post.slug);
-  const relatedPosts = blogPosts
-    .filter((item, index) => item.slug !== post.slug && Math.abs(index - currentIndex) <= 6)
-    .slice(0, 2);
+  const relatedPosts = [1, 2, 3, 4].map(
+    (offset) => blogPosts[(currentIndex + offset) % blogPosts.length],
+  );
 
   return (
     <main>
@@ -101,7 +101,7 @@ export function BlogArticlePage({ post }: BlogArticlePageProps) {
               Written by <Link href="/about#tahir-faheem">{post.author}</Link>
             </p>
             <p className="blog-dates">
-              Published 16 December 2026 · Last updated 23 December 2026
+              Published 16 December 2026 · Last updated 1 January 2027
             </p>
           </div>
         </div>

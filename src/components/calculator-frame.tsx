@@ -19,7 +19,7 @@ export function CalculatorFrame({
   children,
   onSubmit,
   illustrationSrc = "/age-calc-illustration.svg",
-  illustrationAlt = "",
+  illustrationAlt = "Illustrated calendar for age calculation",
   description,
 }: CalculatorFrameProps) {
   return (

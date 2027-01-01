@@ -13,8 +13,12 @@ export type AgeBreakdown = {
 
 export type ChronologicalDetails = {
   age: AgeBreakdown;
+  totalMonths: number;
   totalWeeks: number;
   remainingWeekDays: number;
+  totalHours: number;
+  totalMinutes: number;
+  totalSeconds: number;
   nextBirthday: CalendarDate;
   daysUntilNextBirthday: number;
   dayOfWeekBorn: string;
@@ -265,6 +269,13 @@ export function calculateChronologicalDetails(
   birthDate: CalendarDate,
   ageOnDate: CalendarDate,
 ): ChronologicalDetails {
+  assertValidDate(birthDate, "date of birth");
+  assertValidDate(ageOnDate, "age-at date");
+
+  if (compareDates(ageOnDate, birthDate) < 0) {
+    throw new Error("The age-at date cannot be before the date of birth.");
+  }
+
   const age = calculateAge(birthDate, ageOnDate);
   const monthsToCurrentYearBirthday =
     (ageOnDate.year - birthDate.year) * 12;
@@ -278,8 +289,14 @@ export function calculateChronologicalDetails(
 
   return {
     age,
+    totalMonths: age.years * 12 + age.months,
     totalWeeks: Math.floor(age.totalDays / 7),
     remainingWeekDays: age.totalDays % 7,
+    // Date-only basis: whole calendar days converted at 24 hours per day.
+    // No time of birth is collected, so these are not live-clock values.
+    totalHours: age.totalDays * 24,
+    totalMinutes: age.totalDays * 24 * 60,
+    totalSeconds: age.totalDays * 24 * 60 * 60,
     nextBirthday,
     daysUntilNextBirthday: daysBetweenDates(ageOnDate, nextBirthday),
     dayOfWeekBorn: dayNames[(weekdayIndex + 7) % 7],

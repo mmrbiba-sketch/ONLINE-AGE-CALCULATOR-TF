@@ -4,18 +4,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import {
-  calculateAge,
-  getLocalToday,
+  calculateChronologicalDetails,
   type AgeBreakdown,
   type CalendarDate,
+  type ChronologicalDetails,
 } from "@/lib/age";
 import { calculatorTools } from "@/lib/tools";
 import { CalculatorFrame } from "./calculator-frame";
 import {
   CalendarDateInputs,
   dateFromInputValues,
+  dateInputValuesFromDate,
   type DateInputValues,
 } from "./calendar-date-inputs";
+import { useLocalCalendarDate } from "./use-local-calendar-date";
 
 const emptyDate: DateInputValues = { day: "", month: "", year: "" };
 
@@ -154,7 +156,7 @@ function ResultCards({
   error,
   isResultView,
 }: {
-  result: AgeBreakdown | null;
+  result: ChronologicalDetails | null;
   error: string;
   isResultView: boolean;
 }) {
@@ -167,16 +169,15 @@ function ResultCards({
       );
     }
 
-    const totalWeeks = Math.floor(result.totalDays / 7);
-    const remainingWeekDays = result.totalDays % 7;
+    const age = result.age;
     const weeksLabel =
-      remainingWeekDays === 0
-        ? `${totalWeeks.toLocaleString()} weeks`
-        : `${totalWeeks.toLocaleString()} weeks and ${remainingWeekDays} ${remainingWeekDays === 1 ? "day" : "days"}`;
-    const resultLine = `You are ${formatAgePart(result.years, "year")}, ${formatAgePart(
-      result.months,
+      result.remainingWeekDays === 0
+        ? `${result.totalWeeks.toLocaleString()} weeks`
+        : `${result.totalWeeks.toLocaleString()} weeks and ${result.remainingWeekDays} ${result.remainingWeekDays === 1 ? "day" : "days"}`;
+    const resultLine = `You are ${formatAgePart(age.years, "year")}, ${formatAgePart(
+      age.months,
       "month",
-    )}, and ${formatAgePart(result.days, "day")} old.`;
+    )}, and ${formatAgePart(age.days, "day")} old.`;
 
     return (
       <div aria-live="polite" className="calculator-result age-result-view">
@@ -190,15 +191,17 @@ function ResultCards({
           <h4 id="combined-age-result-title">
             Combined Result
           </h4>
-          <AgeBreakdownCards result={result} />
+          <AgeBreakdownCards result={age} />
           <p className="age-result-line">
             <strong>Result:</strong> {resultLine}
           </p>
           <p className="total-days">
-            {result.totalDays.toLocaleString()} total days
+            Next birthday: {formatCalendarDate(result.nextBirthday)} (
+            {result.daysUntilNextBirthday.toLocaleString()}{" "}
+            {result.daysUntilNextBirthday === 1 ? "day" : "days"} to go)
           </p>
           <p className="total-weeks">
-            {weeksLabel}
+            Born on a {result.dayOfWeekBorn}
           </p>
         </section>
         <section
@@ -206,24 +209,37 @@ function ResultCards({
           className="age-result-option"
         >
           <h4 id="separate-age-result-title">
-            Separate Result View
+            Your Age in Every Unit
           </h4>
-          <dl className="separate-age-results">
+          <dl className="separate-age-results age-unit-results">
             <div>
-              <dt>Years</dt>
-              <dd>{formatAgePart(result.years, "year")} old</dd>
+              <dt>Total months</dt>
+              <dd>{result.totalMonths.toLocaleString()} months</dd>
             </div>
             <div>
-              <dt>Months</dt>
-              <dd>{formatAgePart(result.months, "month")} old</dd>
+              <dt>Total weeks</dt>
+              <dd>{weeksLabel}</dd>
             </div>
             <div>
-              <dt>Days</dt>
-              <dd>{formatAgePart(result.days, "day")} old</dd>
+              <dt>Total days</dt>
+              <dd>{age.totalDays.toLocaleString()} days</dd>
+            </div>
+            <div>
+              <dt>Total hours</dt>
+              <dd>{result.totalHours.toLocaleString()} hours</dd>
+            </div>
+            <div>
+              <dt>Total minutes</dt>
+              <dd>{result.totalMinutes.toLocaleString()} minutes</dd>
+            </div>
+            <div>
+              <dt>Total seconds</dt>
+              <dd>{result.totalSeconds.toLocaleString()} seconds</dd>
             </div>
           </dl>
           <p className="age-result-line">
-            <strong>Result:</strong> {resultLine}
+            Hours, minutes and seconds are counted from whole calendar days
+            (date-only basis), not from a time of birth.
           </p>
         </section>
       </div>
@@ -233,11 +249,11 @@ function ResultCards({
   return (
     <div aria-live="polite" className="result-area">
       <p className="result-kicker">Your age is</p>
-      <AgeBreakdownCards result={result} />
+      <AgeBreakdownCards result={result?.age ?? null} />
       {result && (
         <p className="total-days">
           <span aria-hidden="true">✦</span>{" "}
-          {result.totalDays.toLocaleString()} total days
+          {result.age.totalDays.toLocaleString()} total days
         </p>
       )}
     </div>
@@ -245,33 +261,45 @@ function ResultCards({
 }
 
 function CalculatorDevice({
+  ageAtDate,
   birthDate,
   error,
   isResultView,
+  onAgeAtDateChange,
   onBack,
   onCalculate,
   onDateChange,
   onSubmit,
   result,
 }: {
+  ageAtDate: DateInputValues;
   birthDate: DateInputValues;
   error: string;
   isResultView: boolean;
+  onAgeAtDateChange: (field: keyof DateInputValues, nextValue: string) => void;
   onBack?: () => void;
   onCalculate?: () => void;
   onDateChange: (field: keyof DateInputValues, nextValue: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  result: AgeBreakdown | null;
+  result: ChronologicalDetails | null;
 }) {
+  const [copyFeedback, setCopyFeedback] = useState("");
   const parsedBirthDate = dateFromInputValues(birthDate);
+  const parsedAgeAtDate = dateFromInputValues(ageAtDate);
   const resultSentence =
     result
-      ? `Born ${formatCalendarDate(parsedBirthDate)}; age: ${formatAgePart(result.years, "year")}, ${formatAgePart(result.months, "month")}, and ${formatAgePart(result.days, "day")}; ${result.totalDays.toLocaleString()} total days; ${Math.floor(result.totalDays / 7).toLocaleString()} weeks and ${result.totalDays % 7} ${result.totalDays % 7 === 1 ? "day" : "days"}.`
+      ? `Born ${formatCalendarDate(parsedBirthDate)} (${result.dayOfWeekBorn}); age at ${formatCalendarDate(parsedAgeAtDate)}: ${formatAgePart(result.age.years, "year")}, ${formatAgePart(result.age.months, "month")}, and ${formatAgePart(result.age.days, "day")}; ${result.totalMonths.toLocaleString()} total months; ${result.totalWeeks.toLocaleString()} weeks and ${result.remainingWeekDays} ${result.remainingWeekDays === 1 ? "day" : "days"}; ${result.age.totalDays.toLocaleString()} total days; ${result.totalHours.toLocaleString()} hours; ${result.totalMinutes.toLocaleString()} minutes; ${result.totalSeconds.toLocaleString()} seconds (date-only basis); next birthday ${formatCalendarDate(result.nextBirthday)} in ${result.daysUntilNextBirthday.toLocaleString()} ${result.daysUntilNextBirthday === 1 ? "day" : "days"}.`
       : "";
 
   async function copyResult() {
     if (!resultSentence) return;
-    await navigator.clipboard.writeText(resultSentence);
+    try {
+      await navigator.clipboard.writeText(resultSentence);
+      setCopyFeedback("Copied!");
+    } catch {
+      setCopyFeedback("Copy failed — please copy the result manually.");
+    }
+    window.setTimeout(() => setCopyFeedback(""), 2500);
   }
 
   async function shareResult() {
@@ -307,7 +335,7 @@ function CalculatorDevice({
       illustrationSrc="/age-girl-cake.svg"
       description={
         isResultView
-          ? "Enter your date of birth and calculate your exact age in years, months, and days."
+          ? "Enter your date of birth, keep or change the age-at date, and see your exact age in every unit."
           : undefined
       }
     >
@@ -317,6 +345,14 @@ function CalculatorDevice({
         value={birthDate}
       />
 
+      {isResultView && (
+        <CalendarDateInputs
+          label="Age at date"
+          onChange={onAgeAtDateChange}
+          value={ageAtDate}
+        />
+      )}
+
       {error && !isResultView && (
         <p className="date-error" role="alert">
           {error}
@@ -324,7 +360,10 @@ function CalculatorDevice({
       )}
 
       {!result && !error && (
-        <p className="date-hint">Use the date shown on your birth certificate.</p>
+        <p className="date-hint">
+          Use the date shown on your birth certificate. Age at date defaults
+          to today and can be changed in the result.
+        </p>
       )}
 
       <button
@@ -344,18 +383,27 @@ function CalculatorDevice({
               <strong>{formatCalendarDate(parsedBirthDate)}</strong>
             </div>
             <div>
-              <span>Today&apos;s Date</span>
-              <strong>{formatCalendarDate(getLocalToday())}</strong>
+              <span>Age at Date</span>
+              <strong>{formatCalendarDate(parsedAgeAtDate)}</strong>
             </div>
             <div>
-              <span>Exact Age</span>
-              <strong>{result ? "Calculated Instantly" : "Awaiting a valid date"}</strong>
+              <span>Next Birthday</span>
+              <strong>
+                {result
+                  ? formatCalendarDate(result.nextBirthday)
+                  : "Awaiting a valid date"}
+              </strong>
             </div>
           </div>
           {result && (
             <div className="age-result-actions" aria-label="Result actions">
               <button type="button" onClick={copyResult}>Copy result</button>
               <button type="button" onClick={shareResult}>Share result</button>
+              {copyFeedback && (
+                <span aria-live="polite" className="copy-feedback" role="status">
+                  {copyFeedback}
+                </span>
+              )}
             </div>
           )}
         </>
@@ -379,32 +427,60 @@ function CalculatorDevice({
 
 export function AgeCalculatorExperience() {
   const [birthDate, setBirthDate] = useState<DateInputValues>(emptyDate);
-  const [result, setResult] = useState<AgeBreakdown | null>(null);
+  const localToday = useLocalCalendarDate();
+  const [ageAtOverride, setAgeAtOverride] =
+    useState<DateInputValues | null>(null);
+  const ageAtDate =
+    ageAtOverride ??
+    (localToday ? dateInputValuesFromDate(localToday) : emptyDate);
+  const [result, setResult] = useState<ChronologicalDetails | null>(null);
   const [error, setError] = useState("");
   const [isResultView, setIsResultView] = useState(false);
+
+  function recalculate(
+    nextBirthDate: DateInputValues,
+    nextAgeAtDate: DateInputValues,
+  ) {
+    const parsedBirthDate = dateFromInputValues(nextBirthDate);
+    if (!parsedBirthDate) {
+      setResult(null);
+      setError("Enter your complete date of birth to update the result.");
+      return;
+    }
+
+    const parsedAgeAtDate = dateFromInputValues(nextAgeAtDate);
+    if (!parsedAgeAtDate) {
+      setResult(null);
+      setError("Enter the complete age-at date to update the result.");
+      return;
+    }
+
+    try {
+      setResult(
+        calculateChronologicalDetails(parsedBirthDate, parsedAgeAtDate),
+      );
+      setError("");
+    } catch (caughtError) {
+      setResult(null);
+      setError(getErrorMessage(caughtError));
+    }
+  }
 
   function updateBirthDate(field: keyof DateInputValues, nextValue: string) {
     const nextDate = { ...birthDate, [field]: nextValue };
     setBirthDate(nextDate);
 
     if (isResultView) {
-      const parsed = dateFromInputValues(nextDate);
-      if (!parsed) {
-        setResult(null);
-        setError("Enter your complete date of birth to update the result.");
-        return;
-      }
-
-      try {
-        setResult(calculateAge(parsed, getLocalToday()));
-        setError("");
-      } catch (caughtError) {
-        setResult(null);
-        setError(getErrorMessage(caughtError));
-      }
+      recalculate(nextDate, ageAtDate);
     } else {
       setError("");
     }
+  }
+
+  function updateAgeAtDate(field: keyof DateInputValues, nextValue: string) {
+    const nextDate = { ...ageAtDate, [field]: nextValue };
+    setAgeAtOverride(nextDate);
+    recalculate(birthDate, nextDate);
   }
 
   function handleCalculate() {
@@ -417,15 +493,8 @@ export function AgeCalculatorExperience() {
       return;
     }
 
-    try {
-      setResult(calculateAge(parsed, getLocalToday()));
-      setError("");
-      setIsResultView(true);
-    } catch (caughtError) {
-      setResult(null);
-      setError(getErrorMessage(caughtError));
-      setIsResultView(true);
-    }
+    recalculate(birthDate, ageAtDate);
+    setIsResultView(true);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -450,6 +519,7 @@ export function AgeCalculatorExperience() {
           role="dialog"
         >
           <CalculatorDevice
+            ageAtDate={ageAtDate}
             birthDate={birthDate}
             error={error}
             isResultView
@@ -457,6 +527,7 @@ export function AgeCalculatorExperience() {
               setIsResultView(false);
               setError("");
             }}
+            onAgeAtDateChange={updateAgeAtDate}
             onCalculate={handleCalculate}
             onDateChange={updateBirthDate}
             onSubmit={handleSubmit}
@@ -486,7 +557,7 @@ export function AgeCalculatorExperience() {
                 <span aria-hidden="true" className="tool-device-camera" />
                 {tool.name === "Baby" ? (
                   <Image
-                    alt=""
+                    alt="A smiling baby"
                     className="tool-device-image"
                     height={100}
                     src="/age-photos/child-06.jpg"
@@ -511,9 +582,11 @@ export function AgeCalculatorExperience() {
             );
           })}
           <CalculatorDevice
+            ageAtDate={ageAtDate}
             birthDate={birthDate}
             error={error}
             isResultView={false}
+            onAgeAtDateChange={updateAgeAtDate}
             onCalculate={handleCalculate}
             onDateChange={updateBirthDate}
             onSubmit={handleSubmit}

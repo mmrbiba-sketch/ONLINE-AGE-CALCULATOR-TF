@@ -30,13 +30,16 @@ export async function generateMetadata({
           ? `${post.excerpt} Worked example and calculator included.`
           : `${post.excerpt} Learn the method, worked example and calculator clearly.`;
 
+  const fullTitle = `${post.title} | Online Age Calculator`;
+  const title = fullTitle.length <= 60 ? fullTitle : post.title;
+
   return {
-    title: `${post.title} | Online Age Calculator`,
+    title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     robots: { index: true, follow: true },
     openGraph: {
-      title: `${post.title} | Online Age Calculator`,
+      title,
       description,
       type: "article",
       url: `https://onlineagecalculator.online/blog/${post.slug}`,
@@ -45,7 +48,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} | Online Age Calculator`,
+      title,
       description,
       images: [`https://onlineagecalculator.online/blog/${post.slug}/opengraph-image`],
     },

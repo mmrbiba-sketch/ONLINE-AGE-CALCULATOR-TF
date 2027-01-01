@@ -51,7 +51,7 @@ export function BlogIllustration({
         y="81"
       />
       <text className="illustration-kicker" x="326" y="126">
-        AGECALC JOURNAL
+        ONLINE AGE CALCULATOR
       </text>
       <path className="illustration-rule" d="M326 145h232" />
       <text className="illustration-label" x="326" y="180">
