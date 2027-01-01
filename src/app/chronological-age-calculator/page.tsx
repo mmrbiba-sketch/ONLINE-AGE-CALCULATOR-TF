@@ -5,7 +5,7 @@ import { chronologicalPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Chronological Age Calculator – Years, Months & Days | Online Age Calculator",
+  title: "Chronological Age Calculator – Years, Months & Days",
   description:
     "Calculate chronological age from birth date to a chosen date in years, months and days, with total days, weeks and birthday details. Free and instant.",
   path: "/chronological-age-calculator",

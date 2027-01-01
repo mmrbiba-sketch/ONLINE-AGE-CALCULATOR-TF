@@ -155,9 +155,33 @@ describe("calculateAge", () => {
     });
     expect(result.totalWeeks).toBe(1_904);
     expect(result.remainingWeekDays).toBe(4);
+    expect(result.totalMonths).toBe(438);
+    expect(result.totalHours).toBe(13_332 * 24);
+    expect(result.totalMinutes).toBe(13_332 * 24 * 60);
+    expect(result.totalSeconds).toBe(13_332 * 24 * 60 * 60);
     expect(result.nextBirthday).toEqual({ year: 2027, month: 6, day: 15 });
     expect(result.daysUntilNextBirthday).toBe(182);
     expect(result.dayOfWeekBorn).toBe("Friday");
+  });
+
+  it("calculates age at a future age-at date", () => {
+    const result = calculateChronologicalDetails(
+      { year: 2000, month: 1, day: 31 },
+      { year: 2030, month: 3, day: 1 },
+    );
+
+    expect(result.age).toMatchObject({ years: 30, months: 1, days: 1 });
+    expect(result.totalMonths).toBe(361);
+    expect(result.nextBirthday).toEqual({ year: 2031, month: 1, day: 31 });
+  });
+
+  it("rejects an age-at date before the date of birth", () => {
+    expect(() =>
+      calculateChronologicalDetails(
+        { year: 2000, month: 6, day: 15 },
+        { year: 2000, month: 6, day: 14 },
+      ),
+    ).toThrow("The age-at date cannot be before the date of birth.");
   });
 
   it("uses February 28 for a leap-day next birthday in a non-leap year", () => {

@@ -5,7 +5,7 @@ import { lunarPageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Lunar Age Calculator – Lunar Years & Moons | Online Age Calculator",
+  title: "Lunar Age Calculator – Lunar Years & Moons",
   description:
     "Explore exact calendar age alongside clearly labelled average lunar years and moon cycles for a useful lunar age estimate. Free and instant to use today.",
   path: "/lunar-age-calculator",

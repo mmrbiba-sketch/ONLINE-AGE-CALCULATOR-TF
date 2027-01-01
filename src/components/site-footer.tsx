@@ -12,9 +12,9 @@ import { blogFaqs } from "@/lib/blog-faqs";
 
 const footerFaqs: FAQItem[] = [
   {
-    question: "Can I calculate my age on a date in the past?",
+    question: "Can I calculate my age on a past or future date?",
     answer:
-      "Yes. Choose the Chronological Age Calculator to enter a comparison date; the homepage calculator compares your birth date with today.",
+      "Yes. The homepage calculator has an age-at date that defaults to today. Change it to any past or future date on or after the date of birth to see the age on that date, plus total months, weeks, days, hours, minutes, seconds, next birthday and weekday of birth.",
   },
   {
     question: "What should I do if I enter an incomplete date?",

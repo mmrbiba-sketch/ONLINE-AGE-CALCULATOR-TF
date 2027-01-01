@@ -5,7 +5,7 @@ import { koreanPageContent } from "@/lib/korean-lunar-tire-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Korean Age Calculator – Korean vs International Age | Online Age Calculator",
+  title: "Korean Age Calculator – Korean vs International Age",
   description:
     "Compare Korean counting age with international age using clear calendar dates and understand the current legal-age distinction. Free, instant and clear.",
   path: "/korean-age-calculator",

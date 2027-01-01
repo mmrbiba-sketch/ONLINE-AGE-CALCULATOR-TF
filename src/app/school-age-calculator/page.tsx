@@ -5,7 +5,7 @@ import { schoolPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "School Age Calculator – Check School Starting Age | Online Age Calculator",
+  title: "School Age Calculator – Check School Starting Age",
   description:
     "Check a child's age on an editable school cutoff date and compare it with a chosen minimum age for clear, non-binding planning. Free, instant and private.",
   path: "/school-age-calculator",

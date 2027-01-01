@@ -5,7 +5,7 @@ import { babyPageContent } from "@/lib/tool-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Baby Age Calculator – Months, Weeks & Corrected Age | Online Age Calculator",
+  title: "Baby Age Calculator – Months, Weeks & Corrected Age",
   description:
     "Calculate baby age in months and weeks, plus corrected age for premature births. Enter birth and due dates for a clear instant result. Free and private.",
   path: "/baby-age-calculator",

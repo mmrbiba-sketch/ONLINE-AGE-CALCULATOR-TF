@@ -5,7 +5,7 @@ import { petPageContent } from "@/lib/pet-tree-page-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Pet Age Calculator – Dog & Cat Human Years | Online Age Calculator",
+  title: "Pet Age Calculator – Dog & Cat Human Years",
   description:
     "Estimate dog or cat human-equivalent age using simple size-aware stages. Compare results clearly and remember that pet estimates are not veterinary advice.",
   path: "/pet-age-calculator",

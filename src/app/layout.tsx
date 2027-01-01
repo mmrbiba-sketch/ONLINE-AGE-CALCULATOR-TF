@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://onlineagecalculator.online"),
+  metadataBase: new URL("https://onlineagecalculator.online/"),
   applicationName: "Online Age Calculator",
   icons: {
     icon: [
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   },
   title: "Online Age Calculator – Years, Months & Days",
   description:
-    "Calculate your exact age in years, months and days with a free, instant calendar age calculator. Enter a birth date for a clear and accurate result.",
-  alternates: { canonical: "/" },
+    "Calculate your exact age in years, months and days at today or any age-at date, with total months, weeks, days, next birthday and weekday of birth.",
+  alternates: { canonical: "https://onlineagecalculator.online/" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Online Age Calculator – Years, Months & Days",

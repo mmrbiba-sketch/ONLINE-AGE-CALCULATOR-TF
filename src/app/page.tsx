@@ -34,14 +34,15 @@ export default function Home() {
                 <span className="gradient-text hero-title-line">Age Calculator</span>
               </h1>
               <p className="hero-subtitle">
-                Find your exact age in years, months, and days with our free online
-                age calculator. Just enter your birthday and let the numbers do the
-                rest.
+                Find your exact age in years, months, and days at today or any
+                age-at date, with totals in every unit, your next birthday and
+                the weekday you were born.
               </p>
               <p className="direct-answer">
                 Quick answer: an online age calculator compares a date of birth
-                with today or another date and returns completed years, months,
-                and days using real calendar months and leap years.
+                with today or another age-at date and returns completed years,
+                months and days, total months, weeks, days, hours, minutes and
+                seconds, the next birthday, and the weekday of birth.
               </p>
               <div aria-label="Calculator benefits" className="hero-badges">
                 <span className="free-badge">
@@ -74,9 +75,11 @@ export default function Home() {
             Age seems like a simple number until you need to express it precisely. A
             birthday marks another completed year, but the time between birthdays also
             includes months and days. This online age calculator works from your
-            calendar date of birth and today&apos;s date to give you that fuller
-            breakdown. Enter the day, month, and year, choose Calculate Age, and the
-            result appears in a separate, easy-to-read view.
+            calendar date of birth and an age-at date (today by default) to
+            give you that fuller breakdown. Enter the day, month, and year,
+            choose Calculate Age, and the result appears in a separate,
+            easy-to-read view where the age-at date can be changed to a past
+            or future date.
           </p>
           <p>
             The calculator counts complete calendar years first, then complete
@@ -87,11 +90,12 @@ export default function Home() {
             displayed years, months, and days useful for ordinary date comparisons.
           </p>
           <p>
-            A separate total-days figure gives another way to understand the elapsed
-            time. That number is the difference between the two calendar dates, not
-            an estimate based on age in years. Use the calendar breakdown when you
-            want to know how long ago a birthday was in everyday terms, and use total
-            days when a task specifically calls for a day count.
+            Separate totals give other ways to understand the elapsed time:
+            total months, weeks and remaining days, total days, and hours,
+            minutes and seconds counted from whole calendar days on a
+            date-only basis. The result also shows the next birthday with the
+            days remaining and the weekday of birth, and can be copied in one
+            tap.
           </p>
         </div>
       </section>
@@ -178,8 +182,8 @@ export default function Home() {
             You only need the date of birth for the main calculation. Enter the
             numbers in the labelled Day, Month, and Year fields, then select
             Calculate Age. The result view shows the completed age and keeps the
-            fields editable. The calculator uses the current local calendar date as
-            its comparison date.
+            fields editable. The age-at date defaults to the current local
+            calendar date and can be changed in the result view.
           </p>
           <p>
             Begin with the Day field, move to Month, and finish with the four-digit
@@ -190,12 +194,13 @@ export default function Home() {
             instantly and edited again when you need to check another date.
           </p>
           <p>
-            The comparison date is today&apos;s local calendar date. The browser
-            handles the calendar date without millisecond conversions or time-zone
-            assumptions. After Calculate Age opens the popup, change any field to
-            refresh both the colourful cards and the separate unit view. Use Back
-            to close the result and return to the homepage calculator. No account,
-            sign-up, or payment is required.
+            The age-at date defaults to today&apos;s local calendar date. Change
+            it to a past date to find the age on that day, or to a future date
+            to plan for a birthday, school cutoff or event; it cannot be
+            before the date of birth. Hours, minutes and seconds are counted
+            from whole calendar days, not from a time of birth, so they are a
+            date-only conversion rather than a live clock. No account, sign-up,
+            or payment is required.
           </p>
           <p>
             Keep the birth date, day of birth, and selected year exactly as they
@@ -219,18 +224,18 @@ export default function Home() {
             <span aria-hidden="true">02</span>
             <h3>Calculate your age</h3>
             <p>
-              The calculator validates the date and compares it with today. A date
-              that does not exist on the calendar or falls in the future receives a
-              clear correction message.
+              The calculator validates both dates and compares the birth date
+              with the age-at date, which defaults to today. An age-at date
+              before the birth date receives a clear correction message.
             </p>
           </article>
           <article className="step-card">
             <span aria-hidden="true">03</span>
             <h3>Review the breakdown</h3>
             <p>
-              Read years, months, and days as separate values, then check the
-              additional total-days count. Edit any input to calculate a new result
-              straight away.
+              Read years, months, and days, then check total months, weeks,
+              days, hours, minutes and seconds, the next birthday and weekday
+              of birth. Edit any input or copy the result straight away.
             </p>
           </article>
         </div>
@@ -459,10 +464,9 @@ export default function Home() {
           <p>
             Students, writers, and researchers may use the total-days count for
             simple date arithmetic, then use the calendar breakdown to explain it in
-            ordinary language. Event planners can compare a birth date with a future
-            milestone, provided the target date is not entered as the person&apos;s
-            birth date. For a future event, use a purpose-built date-difference
-            calculation rather than an age result.
+            ordinary language. Event planners can set the age-at date to a
+            future milestone to see the exact age on that day and how many
+            days remain until the next birthday.
           </p>
           <p>
             The most useful habit is to check the input before acting on a result.
@@ -481,15 +485,25 @@ export default function Home() {
           <p>
             To calculate a child&apos;s age, enter the child&apos;s date of birth
             in the calculator above. The result shows completed years, months
-            and days, which is the exact calendar age used for school forms,
-            sports groups and birthday planning.
+            and days, plus total months and weeks, which is the exact calendar
+            age used for school forms, sports groups and birthday planning.
+            Set the age-at date to a school cutoff, sports-group date or
+            future birthday to check the child&apos;s age on that exact day.
           </p>
           <p>
             For a baby, use the{" "}
             <a href="/baby-age-calculator">baby age calculator</a> for age in
             months and weeks plus corrected age. For school entry, use the{" "}
             <a href="/school-age-calculator">school age calculator</a> to
-            check age on a cutoff date.
+            check age on a cutoff date. Our guides explain{" "}
+            <Link href="/blog/when-do-children-start-school">
+              how to check a child&apos;s school starting age
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/baby-age-in-weeks-and-months">
+              tracking a baby&apos;s age in weeks and months
+            </Link>
+            .
           </p>
         </div>
       </section>
@@ -513,8 +527,34 @@ export default function Home() {
         <p className="content-copy more-tools-note">
           Chronological age is one of the nine homepage tools. Each calculator
           explains its method, shows the calculator in its hero, and links back to
-          related resources. The general online age calculator remains the place
-          for a straightforward birth-date-to-today comparison.
+          related resources. For two birth dates, use the{" "}
+          <Link href="/age-difference-calculator">
+            age calculator between two dates
+          </Link>{" "}
+          to find who is older and the exact difference. Popular guides:{" "}
+          <Link href="/blog/how-to-calculate-your-age">
+            how to calculate your age
+          </Link>
+          ,{" "}
+          <Link href="/blog/how-old-am-i-in-days">how old am I in days</Link>,{" "}
+          <Link href="/blog/how-old-am-i-in-weeks">how old am I in weeks</Link>
+          ,{" "}
+          <Link href="/blog/how-old-am-i-in-months">
+            how old am I in months
+          </Link>
+          ,{" "}
+          <Link href="/blog/age-calculation-formulas-explained">
+            age calculation formulas explained
+          </Link>
+          ,{" "}
+          <Link href="/blog/age-calculator-vs-date-calculator">
+            age calculator vs. date calculator
+          </Link>
+          ,{" "}
+          <Link href="/blog/leap-year-birthday-age-calculation">
+            leap-day birthday age calculation
+          </Link>{" "}
+          and <Link href="/blog/what-is-fitness-age">what is fitness age</Link>.
         </p>
       </section>
       <script
@@ -539,6 +579,14 @@ export default function Home() {
               operatingSystem: "Any",
               browserRequirements: "Requires a modern web browser",
               isAccessibleForFree: true,
+              featureList: [
+                "Exact age in years, months and days",
+                "Age at a past or future date",
+                "Total months, weeks, days, hours, minutes and seconds",
+                "Next birthday date and days remaining",
+                "Weekday of birth",
+                "Copy result",
+              ],
               author: { "@type": "Person", name: "Tahir Faheem", url: "https://onlineagecalculator.online/about#tahir-faheem" },
             },
             {

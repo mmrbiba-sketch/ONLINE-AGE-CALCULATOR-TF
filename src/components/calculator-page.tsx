@@ -12,6 +12,60 @@ export type RelatedCalculator = {
   href: string;
 };
 
+
+const relatedGuidesByKeyword: Record<string, RelatedCalculator[]> = {
+  "baby age calculator": [
+    { label: "Baby age in weeks and months guide", href: "/blog/baby-age-in-weeks-and-months" },
+    { label: "How to check a child’s school starting age", href: "/blog/when-do-children-start-school" },
+    { label: "How to calculate your age", href: "/blog/how-to-calculate-your-age" },
+  ],
+  "school age calculator": [
+    { label: "How to check a child’s school starting age", href: "/blog/when-do-children-start-school" },
+    { label: "Baby age in weeks and months guide", href: "/blog/baby-age-in-weeks-and-months" },
+    { label: "Chronological age meaning and method", href: "/blog/chronological-age-explained" },
+  ],
+  "lunar age calculator": [
+    { label: "Lunar age cycles and estimate guide", href: "/blog/lunar-age-explained" },
+    { label: "Chronological age meaning and method", href: "/blog/chronological-age-explained" },
+    { label: "Age calculation formulas explained", href: "/blog/age-calculation-formulas-explained" },
+  ],
+  "pet age calculator": [
+    { label: "How to calculate a dog’s age", href: "/blog/how-to-calculate-dog-age" },
+    { label: "How to calculate a cat’s age", href: "/blog/how-to-calculate-cat-age" },
+    { label: "How to calculate your age", href: "/blog/how-to-calculate-your-age" },
+  ],
+  "tree age calculator": [
+    { label: "How to estimate a tree’s age", href: "/blog/how-to-estimate-tree-age" },
+    { label: "Age calculation formulas explained", href: "/blog/age-calculation-formulas-explained" },
+    { label: "Age calculator vs. date calculator", href: "/blog/age-calculator-vs-date-calculator" },
+  ],
+  "korean age calculator": [
+    { label: "Korean age system and legal-age guide", href: "/blog/korean-age-system-explained" },
+    { label: "Chronological age meaning and method", href: "/blog/chronological-age-explained" },
+    { label: "How leap-day birthdays affect age calculation", href: "/blog/leap-year-birthday-age-calculation" },
+  ],
+  "tire age calculator": [
+    { label: "How to read a tire age code", href: "/blog/how-to-read-tire-age-code" },
+    { label: "Age calculation formulas explained", href: "/blog/age-calculation-formulas-explained" },
+    { label: "Age calculator vs. date calculator", href: "/blog/age-calculator-vs-date-calculator" },
+  ],
+  "chronological age calculator": [
+    { label: "Chronological age meaning and method", href: "/blog/chronological-age-explained" },
+    { label: "How to calculate your age", href: "/blog/how-to-calculate-your-age" },
+    { label: "How old am I in days?", href: "/blog/how-old-am-i-in-days" },
+    { label: "How old am I in weeks?", href: "/blog/how-old-am-i-in-weeks" },
+    { label: "How old am I in months?", href: "/blog/how-old-am-i-in-months" },
+    { label: "Age calculation formulas explained", href: "/blog/age-calculation-formulas-explained" },
+  ],
+  "age difference calculator": [
+    { label: "Age difference between two people guide", href: "/blog/age-difference-between-two-people" },
+    { label: "How to calculate your age", href: "/blog/how-to-calculate-your-age" },
+    { label: "Age calculation formulas explained", href: "/blog/age-calculation-formulas-explained" },
+    { label: "Age calculator vs. date calculator", href: "/blog/age-calculator-vs-date-calculator" },
+    { label: "How leap-day birthdays affect age calculation", href: "/blog/leap-year-birthday-age-calculation" },
+  ],
+};
+
 type CalculatorPageProps = {
   title: string;
   keyword: string;
@@ -155,33 +209,11 @@ export function CalculatorPage({
             {section.id === "more-calculators" && (
               <nav aria-label="Related calculators" className="related-calculators">
                 <Link href="/">Online Age Calculator</Link>
-                {keyword === "baby age calculator" && (
-                  <Link href="/blog/baby-age-in-weeks-and-months">Baby age in weeks and months guide</Link>
-                )}
-                {keyword === "school age calculator" && (
-                  <Link href="/blog/when-do-children-start-school">How to check a child’s school starting age</Link>
-                )}
-                {keyword === "lunar age calculator" && (
-                  <Link href="/blog/lunar-age-explained">Lunar age cycles and estimate guide</Link>
-                )}
-                {keyword === "pet age calculator" && (
-                  <><Link href="/blog/how-to-calculate-dog-age">How to calculate a dog’s age</Link><Link href="/blog/how-to-calculate-cat-age">How to calculate a cat’s age</Link></>
-                )}
-                {keyword === "tree age calculator" && (
-                  <Link href="/blog/how-to-estimate-tree-age">How to estimate a tree’s age</Link>
-                )}
-                {keyword === "korean age calculator" && (
-                  <Link href="/blog/korean-age-system-explained">Korean age system and legal-age guide</Link>
-                )}
-                {keyword === "tire age calculator" && (
-                  <Link href="/blog/how-to-read-tire-age-code">How to read a tire age code</Link>
-                )}
-                {keyword === "chronological age calculator" && (
-                  <Link href="/blog/chronological-age-explained">Chronological age meaning and method</Link>
-                )}
-                {keyword === "age difference calculator" && (
-                  <Link href="/blog/age-difference-between-two-people">Age difference calculation guide</Link>
-                )}
+                {(relatedGuidesByKeyword[keyword] ?? []).map((guide) => (
+                  <Link href={guide.href} key={guide.href}>
+                    {guide.label}
+                  </Link>
+                ))}
                 {relatedCalculators.map((calculatorLink) => (
                   <Link href={calculatorLink.href} key={calculatorLink.href}>
                     {calculatorLink.label}
