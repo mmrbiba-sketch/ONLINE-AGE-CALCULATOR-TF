@@ -4511,3 +4511,35 @@ section.content-section.benefit-section {
 .blog-table caption{text-align:left;font-weight:700;color:#39284f;padding:12px 14px}
 .blog-table th,.blog-table td{padding:10px 14px;border-top:1px solid #ead9f0;text-align:left;color:#6e657b;font-size:.92rem;line-height:1.6}
 .blog-table th{color:#39284f;background:#fff7f0}
+
+/* 2027-01-02: hero must grow with its content. The fixed
+   calc(100svh - 68px) height with overflow:hidden clipped the
+   calculator card bottom and the moving-picture strip, and the
+   sticky header covered the hero top text. */
+.home-hero-left .age-photo-viewport {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.overview-section {
+  padding-top: 40px;
+}
+
+@media (min-width: 761px) {
+  .home-hero-section {
+    height: auto;
+    min-height: calc(100svh - 68px);
+    max-height: none;
+    padding: 30px clamp(14px, 2vw, 28px) 38px;
+  }
+
+  .home-hero-inner {
+    height: auto;
+  }
+
+  .home-hero-section .tool-orbit {
+    height: auto;
+    min-height: 660px;
+    grid-template-rows: 100px minmax(444px, auto) 100px;
+  }
+}
